@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>2026/12/11~12/13 桃竹苗 1帳包區・開闊景觀✕極淨衛浴露營推薦</title>
+  <title>2026/12/11~12/13 南庄・慢生活露營區 慶生慢活行程與導航</title>
   <meta name="page-type" content="place">
   <meta name="site-kind" content="other">
   <meta name="page-kind" content="place">
-  <meta name="description" content="2026/12/11~12/13 桃竹苗 1帳包區露營推薦互動地圖：支援即時關鍵字搜尋、評估進度追蹤、快速標籤筆記、並排決選比較表與跨裝置 QR Code 同步。">
+  <meta name="description" content="2026/12/11~12/13 已選定 #02 南庄・慢生活露營區（D區雙人輕露營）慶生三天兩夜完整行程、下一站去哪裡即時導航、互動路線地圖、行前冬季裝備清單與跨裝置同步。">
 
   <!-- Leaflet CSS -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
@@ -53,6 +53,7 @@
       font-variant-numeric: tabular-nums;
       -webkit-font-smoothing: antialiased;
       height: 100vh;
+      height: 100dvh;
       overflow: hidden;
       background-color: var(--sand-bg);
       color: var(--text-main);
@@ -74,8 +75,8 @@
 
     /* Unified Top Navigation Bar */
     .topbar {
-      height: 56px;
-      min-height: 56px;
+      height: 58px;
+      min-height: 58px;
       background: var(--pine-deep);
       color: #ffffff;
       padding: 0 20px;
@@ -101,19 +102,19 @@
       overflow: hidden;
     }
     .brand-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
       background: rgba(255, 255, 255, 0.14);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.95rem;
+      font-size: 1rem;
       color: #FCD34D;
       flex-shrink: 0;
     }
     .brand-text h1 {
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 700;
       letter-spacing: -0.01em;
       white-space: nowrap;
@@ -151,10 +152,10 @@
     }
     .top-btn:hover { background: rgba(255, 255, 255, 0.22); transform: translateY(-1px); }
     .top-btn:active { transform: translateY(1px) scale(0.99); }
-    .top-btn-compare { background: #ffffff; color: var(--pine-deep); border-color: #ffffff; }
-    .top-btn-compare:hover { background: var(--pine-tint); }
-    .top-btn-copy { background: var(--amber-bright); border-color: var(--amber-bright); color: #ffffff; }
-    .top-btn-copy:hover { background: var(--amber); }
+    .top-btn-next { background: var(--amber-bright); border-color: var(--amber-bright); color: #ffffff; }
+    .top-btn-next:hover { background: var(--amber); }
+    .top-btn-light { background: #ffffff; color: var(--pine-deep); border-color: #ffffff; }
+    .top-btn-light:hover { background: var(--pine-tint); }
 
     /* Dropdown Menu */
     .tools-dropdown-wrap { position: relative; }
@@ -162,7 +163,7 @@
       position: absolute;
       top: calc(100% + 8px);
       right: 0;
-      width: 220px;
+      width: 230px;
       background: #ffffff;
       border: 1px solid var(--sand-border);
       border-radius: 10px;
@@ -190,20 +191,22 @@
     }
     .dropdown-item:hover { background: var(--sand-bg); color: var(--pine-deep); }
     .dropdown-item i { width: 16px; color: var(--pine-mid); }
+    .dropdown-divider { height: 1px; background: var(--sand-surface); margin: 4px 6px; }
 
     /* Main Split Workspace */
     .workspace {
       flex: 1;
       display: flex;
-      height: calc(100vh - 56px);
+      height: calc(100vh - 58px);
+      height: calc(100dvh - 58px);
       overflow: hidden;
       position: relative;
     }
 
-    /* Left List Panel */
+    /* Left Sidebar Panel */
     #sidebar {
-      width: 460px;
-      min-width: 460px;
+      width: 472px;
+      min-width: 472px;
       height: 100%;
       background: var(--sand-bg);
       border-right: 1px solid var(--sand-border);
@@ -212,27 +215,672 @@
       z-index: 900;
     }
 
+    /* Mode Switcher Bar inside Sidebar */
+    .mode-switcher {
+      background: #ffffff;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--sand-border);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .mode-tab {
+      border: 1px solid var(--sand-border);
+      background: var(--sand-bg);
+      color: var(--text-muted);
+      border-radius: 9px;
+      padding: 8px 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-family: inherit;
+      transition: all 0.18s ease;
+    }
+    .mode-tab:hover { border-color: var(--pine-mid); color: var(--pine-deep); background: var(--pine-tint); }
+    .mode-tab.active {
+      background: var(--pine-deep);
+      border-color: var(--pine-deep);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(27, 67, 50, 0.2);
+    }
+    .mode-badge {
+      font-size: 0.66rem;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.22);
+      color: inherit;
+      font-weight: 700;
+    }
+    .mode-tab:not(.active) .mode-badge {
+      background: var(--sand-surface);
+      color: var(--text-main);
+    }
+
+    .sidebar-panel {
+      display: none;
+      flex: 1;
+      min-height: 0;
+      flex-direction: column;
+    }
+    .sidebar-panel.active {
+      display: flex;
+    }
+
+    /* =========================
+       ITINERARY PANEL STYLES
+       ========================= */
+    .next-stop-wrap {
+      padding: 12px 14px 10px;
+      background: #ffffff;
+      border-bottom: 1px solid var(--sand-border);
+      flex-shrink: 0;
+    }
+
+    .next-stop-card {
+      background: linear-gradient(135deg, #1B4332 0%, #245741 100%);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 13px 14px;
+      box-shadow: 0 6px 18px rgba(27, 67, 50, 0.2);
+      position: relative;
+      overflow: hidden;
+    }
+    .next-stop-card.completed-all {
+      background: linear-gradient(135deg, #B45309 0%, #D97706 100%);
+    }
+    .next-stop-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 7px;
+    }
+    .next-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      background: rgba(252, 211, 77, 0.2);
+      color: #FDE68A;
+      border: 1px solid rgba(252, 211, 77, 0.35);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .next-progress-pill {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: rgba(255,255,255,0.88);
+    }
+    .next-stop-title-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .next-stop-name {
+      font-size: 1.04rem;
+      font-weight: 700;
+      line-height: 1.3;
+      color: #ffffff;
+    }
+    .next-stop-time {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #FCD34D;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .next-stop-leg {
+      font-size: 0.73rem;
+      color: rgba(255, 255, 255, 0.85);
+      margin-bottom: 7px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .next-stop-tip {
+      background: rgba(255, 255, 255, 0.12);
+      border-left: 3px solid #FCD34D;
+      border-radius: 6px;
+      padding: 6px 9px;
+      font-size: 0.74rem;
+      line-height: 1.45;
+      color: #FFFBEB;
+      margin-bottom: 10px;
+    }
+    .next-stop-actions {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .next-btn-nav {
+      flex: 1.25;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: #F59E0B;
+      color: #1C1917;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.16s ease, transform 0.16s ease;
+    }
+    .next-btn-nav:hover { background: #FBBF24; transform: translateY(-1px); }
+    .next-btn-done {
+      flex: 1.15;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: #ffffff;
+      color: var(--pine-deep);
+      font-size: 0.78rem;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background-color 0.16s ease, transform 0.16s ease;
+    }
+    .next-btn-done:hover { background: var(--pine-light); transform: translateY(-1px); }
+    .next-btn-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.28);
+      background: rgba(255,255,255,0.12);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      font-size: 0.78rem;
+      transition: background-color 0.16s;
+    }
+    .next-btn-icon:hover { background: rgba(255,255,255,0.24); }
+
+    /* Day Filter Strip */
+    .day-filter-bar {
+      background: #ffffff;
+      border-bottom: 1px solid var(--sand-border);
+      padding: 9px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+    .day-pills {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .day-pills::-webkit-scrollbar { display: none; }
+    .day-pill {
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      border: 1px solid var(--sand-border);
+      background: var(--sand-bg);
+      color: var(--text-main);
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: inherit;
+      transition: all 0.16s ease;
+    }
+    .day-pill:hover { border-color: var(--pine-mid); background: var(--pine-tint); }
+    .day-pill.active { background: var(--pine-deep); border-color: var(--pine-deep); color: #ffffff; }
+    .day-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .day-route-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+    .route-gmaps-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--pine-deep);
+      font-weight: 700;
+      text-decoration: none;
+      background: var(--pine-tint);
+      border: 1px solid var(--pine-light);
+      padding: 4px 9px;
+      border-radius: 7px;
+      font-size: 0.72rem;
+      white-space: nowrap;
+    }
+    .route-gmaps-link:hover { background: var(--pine-light); }
+
+    /* Itinerary Timeline List */
+    #itinerary-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 14px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .day-group-header {
+      background: #ffffff;
+      border: 1px solid var(--sand-border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .day-group-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .day-group-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #ffffff;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+    .day-group-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+    .day-group-desc {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+    .day-group-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 2px;
+    }
+    .day-mini-btn {
+      font-size: 0.71rem;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--sand-border);
+      background: var(--sand-bg);
+      color: var(--pine-deep);
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: inherit;
+    }
+    .day-mini-btn:hover { background: var(--pine-tint); border-color: var(--pine-mid); }
+
+    .stop-timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-left: 4px;
+    }
+
+    .stop-card {
+      background: #ffffff;
+      border: 1px solid var(--sand-border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      position: relative;
+    }
+    .stop-card:hover {
+      border-color: var(--pine-mid);
+      box-shadow: 0 6px 16px rgba(27, 67, 50, 0.08);
+      transform: translateY(-1px);
+    }
+    .stop-card.is-next {
+      border: 2px solid var(--amber-bright);
+      background: #FFFDF7;
+      box-shadow: 0 6px 18px rgba(217, 119, 6, 0.15);
+    }
+    .stop-card.is-selected {
+      border: 2px solid var(--pine-deep);
+      background: #FAFDFB;
+    }
+    .stop-card.is-visited {
+      background: #F9F8F6;
+      opacity: 0.76;
+    }
+    .stop-card.is-visited:hover { opacity: 1; }
+
+    .stop-check-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    .stop-check-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid var(--sand-border);
+      background: #ffffff;
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.18s ease;
+      font-family: inherit;
+    }
+    .stop-check-btn:hover { transform: scale(1.08); border-color: var(--pine-deep); }
+    .stop-check-btn.visited {
+      background: var(--pine-mid);
+      border-color: var(--pine-mid);
+      color: #ffffff;
+    }
+    .stop-check-btn.next-ring {
+      border-color: var(--amber-bright);
+      background: var(--amber-light);
+      color: var(--amber);
+      box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.22);
+    }
+
+    .stop-content {
+      flex: 1;
+      min-width: 0;
+    }
+    .stop-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 6px;
+      margin-bottom: 3px;
+    }
+    .stop-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--pine-deep);
+      line-height: 1.3;
+    }
+    .stop-card.is-visited .stop-title {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+    .stop-time-pill {
+      font-size: 0.69rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--sand-bg);
+      color: var(--text-main);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .stop-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.71rem;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+    .stop-tag-next {
+      background: var(--amber-bright);
+      color: #ffffff;
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+    }
+    .stop-tag-warn {
+      background: var(--amber-light);
+      color: var(--amber);
+      border: 1px solid #FCD34D;
+      font-size: 0.67rem;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 6px;
+    }
+    .stop-tag-opt {
+      background: var(--sky-light);
+      color: var(--sky);
+      font-size: 0.67rem;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 6px;
+    }
+    .stop-tip-line {
+      font-size: 0.74rem;
+      color: var(--text-main);
+      line-height: 1.45;
+      margin-bottom: 7px;
+    }
+    .stop-card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-top: 6px;
+      border-top: 1px solid #F3F0EA;
+    }
+    .stop-leg-mini {
+      font-size: 0.69rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      flex: 1;
+      min-width: 0;
+    }
+    .stop-inline-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .stop-nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: var(--pine-deep);
+      color: #ffffff;
+      font-size: 0.71rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background-color 0.15s;
+    }
+    .stop-nav-pill:hover { background: var(--pine-mid); }
+    .stop-detail-link {
+      font-size: 0.71rem;
+      font-weight: 600;
+      color: var(--pine-deep);
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    /* =========================
+       CHECKLIST PANEL STYLES
+       ========================= */
+    .checklist-header-box {
+      background: #ffffff;
+      border-bottom: 1px solid var(--sand-border);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .checklist-add-row {
+      display: flex;
+      gap: 6px;
+    }
+    .checklist-add-input {
+      flex: 1;
+      padding: 7px 10px;
+      border: 1px solid var(--sand-border);
+      border-radius: 8px;
+      background: var(--sand-bg);
+      font-size: 0.78rem;
+      font-family: inherit;
+      color: var(--text-main);
+    }
+    .checklist-add-input:focus { outline: none; border-color: var(--pine-deep); background: #ffffff; }
+    .checklist-add-btn {
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: none;
+      background: var(--pine-deep);
+      color: #ffffff;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      white-space: nowrap;
+    }
+    .checklist-add-btn:hover { background: var(--pine-mid); }
+
+    #checklist-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 14px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .check-group-card {
+      background: #ffffff;
+      border: 1px solid var(--sand-border);
+      border-radius: 12px;
+      padding: 12px 13px;
+    }
+    .check-group-title {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--pine-deep);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .check-item-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 7px 4px;
+      border-top: 1px solid #F3F0EA;
+      font-size: 0.79rem;
+      line-height: 1.45;
+      cursor: pointer;
+    }
+    .check-item-row:first-of-type { border-top: none; }
+    .check-item-row input[type="checkbox"] {
+      margin-top: 3px;
+      width: 16px;
+      height: 16px;
+      accent-color: var(--pine-deep);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .check-item-text { flex: 1; color: var(--text-main); }
+    .check-item-row.checked .check-item-text {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+    .check-urgent-dot {
+      display: inline-block;
+      font-size: 0.65rem;
+      font-weight: 700;
+      background: var(--red-light);
+      color: var(--red-soft);
+      padding: 1px 6px;
+      border-radius: 999px;
+      margin-left: 5px;
+      vertical-align: middle;
+    }
+    .check-del-btn {
+      border: none;
+      background: transparent;
+      color: #A8A29E;
+      cursor: pointer;
+      padding: 2px 5px;
+      font-size: 0.78rem;
+    }
+    .check-del-btn:hover { color: var(--red-soft); }
+
+    .camp-rules-box {
+      background: var(--pine-tint);
+      border: 1px solid var(--pine-light);
+      border-radius: 12px;
+      padding: 12px 13px;
+      font-size: 0.76rem;
+      line-height: 1.55;
+      color: var(--text-main);
+    }
+    .camp-rules-box h4 {
+      font-size: 0.82rem;
+      color: var(--pine-deep);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .camp-rules-box ul { padding-left: 18px; margin-bottom: 8px; }
+    .camp-rules-box li { margin-bottom: 3px; }
+
+    /* =========================
+       CAMPS PANEL STYLES (Preserved)
+       ========================= */
     .filter-section {
       background: #ffffff;
       border-bottom: 1px solid var(--sand-border);
-      padding: 12px 16px 10px;
+      padding: 11px 14px 10px;
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 8px;
+      flex-shrink: 0;
     }
-
-    /* Search Input */
-    .search-box {
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
+    .search-box { position: relative; display: flex; align-items: center; }
     .search-box i.search-icon {
-      position: absolute;
-      left: 11px;
-      color: var(--text-muted);
-      font-size: 0.8rem;
-      pointer-events: none;
+      position: absolute; left: 11px; color: var(--text-muted); font-size: 0.8rem; pointer-events: none;
     }
     .search-input {
       width: 100%;
@@ -243,258 +891,116 @@
       font-size: 0.8rem;
       color: var(--text-main);
       font-family: inherit;
-      transition: border-color 0.2s, background-color 0.2s;
     }
     .search-input:focus {
-      outline: none;
-      border-color: var(--pine-deep);
-      background: #ffffff;
+      outline: none; border-color: var(--pine-deep); background: #ffffff;
       box-shadow: 0 0 0 2px rgba(27, 67, 50, 0.1);
     }
     .search-clear {
-      position: absolute;
-      right: 8px;
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      border: none;
-      background: #E5E7EB;
-      color: var(--text-main);
-      font-size: 0.75rem;
-      cursor: pointer;
-      display: none;
-      align-items: center;
-      justify-content: center;
+      position: absolute; right: 8px; width: 22px; height: 22px; border-radius: 50%;
+      border: none; background: #E5E7EB; color: var(--text-main); font-size: 0.75rem;
+      cursor: pointer; display: none; align-items: center; justify-content: center;
     }
     .search-clear.visible { display: flex; }
 
-    /* Decision Progress Tracker */
-    .progress-tracker {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
+    .progress-tracker { display: flex; flex-direction: column; gap: 4px; }
     .progress-label-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.72rem;
-      color: var(--text-muted);
-      font-weight: 500;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.72rem; color: var(--text-muted); font-weight: 500;
     }
     .progress-bar-track {
-      height: 6px;
-      border-radius: 999px;
-      background: var(--sand-surface);
-      overflow: hidden;
-      display: flex;
+      height: 6px; border-radius: 999px; background: var(--sand-surface);
+      overflow: hidden; display: flex;
     }
     .progress-seg-fav { background: var(--amber-bright); transition: width 0.3s ease; }
     .progress-seg-consider { background: var(--sky); transition: width 0.3s ease; }
     .progress-seg-reject { background: #A8A29E; transition: width 0.3s ease; }
+    .progress-seg-pine { background: var(--pine-mid); transition: width 0.3s ease; }
 
     .filter-pills {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 2px;
-      scrollbar-width: none;
+      display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none;
     }
     .filter-pills::-webkit-scrollbar { display: none; }
-
     .filter-btn {
-      padding: 5px 11px;
-      border-radius: 20px;
-      font-size: 0.74rem;
-      font-weight: 500;
-      border: 1px solid var(--sand-border);
-      background: var(--sand-bg);
-      color: var(--text-main);
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.18s ease;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-family: inherit;
+      padding: 5px 11px; border-radius: 20px; font-size: 0.74rem; font-weight: 500;
+      border: 1px solid var(--sand-border); background: var(--sand-bg); color: var(--text-main);
+      cursor: pointer; white-space: nowrap; transition: all 0.18s ease;
+      display: inline-flex; align-items: center; gap: 5px; font-family: inherit;
     }
     .filter-btn:hover { border-color: var(--pine-mid); background: var(--pine-tint); }
-    .filter-btn:active { transform: translateY(1px) scale(0.99); }
-    .filter-btn.active {
-      background: var(--pine-deep);
-      color: #ffffff;
-      border-color: var(--pine-deep);
-    }
+    .filter-btn.active { background: var(--pine-deep); color: #ffffff; border-color: var(--pine-deep); }
 
     .sort-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-top: 6px;
-      border-top: 1px solid #F3F0EA;
-      font-size: 0.74rem;
-      color: var(--text-muted);
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 6px; border-top: 1px solid #F3F0EA; font-size: 0.74rem; color: var(--text-muted);
     }
     .sort-select {
-      border: 1px solid var(--sand-border);
-      border-radius: 6px;
-      padding: 4px 8px;
-      font-size: 0.73rem;
-      color: var(--text-main);
-      background: var(--sand-bg);
-      cursor: pointer;
-      font-family: inherit;
+      border: 1px solid var(--sand-border); border-radius: 6px; padding: 4px 8px;
+      font-size: 0.73rem; color: var(--text-main); background: var(--sand-bg);
+      cursor: pointer; font-family: inherit;
     }
     .hide-rejected-label {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      cursor: pointer;
-      user-select: none;
-      font-weight: 500;
+      display: flex; align-items: center; gap: 6px; cursor: pointer; user-select: none; font-weight: 500;
     }
-    .hide-rejected-label input {
-      accent-color: var(--pine-deep);
-      cursor: pointer;
-      width: 15px;
-      height: 15px;
-    }
+    .hide-rejected-label input { accent-color: var(--pine-deep); cursor: pointer; width: 15px; height: 15px; }
 
-    /* Camp Cards */
     #camp-list {
-      flex: 1;
-      overflow-y: auto;
-      padding: 14px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+      flex: 1; overflow-y: auto; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px;
     }
-
     .camp-card {
-      background: var(--card-bg);
-      border: 1px solid var(--sand-border);
-      border-radius: 12px;
-      padding: 13px 14px;
-      box-shadow: 0 2px 6px rgba(27, 67, 50, 0.04);
-      cursor: pointer;
-      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease;
-      position: relative;
+      background: var(--card-bg); border: 1px solid var(--sand-border); border-radius: 12px;
+      padding: 13px 14px; box-shadow: 0 2px 6px rgba(27, 67, 50, 0.04); cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease; position: relative;
     }
-    .camp-card:hover {
-      border-color: var(--pine-mid);
-      box-shadow: 0 8px 20px rgba(27, 67, 50, 0.09);
-      transform: translateY(-2px);
-    }
-    .camp-card:active { transform: translateY(0); }
-    .camp-card.active {
-      border: 2px solid var(--pine-deep);
-      background: #FCFDFC;
-      box-shadow: 0 6px 18px rgba(27, 67, 50, 0.12);
-    }
+    .camp-card:hover { border-color: var(--pine-mid); box-shadow: 0 8px 20px rgba(27, 67, 50, 0.09); transform: translateY(-2px); }
+    .camp-card.active { border: 2px solid var(--pine-deep); background: #FCFDFC; }
     .camp-card.status-favorite { border-left: 4px solid var(--amber-bright); }
     .camp-card.status-considering { border-left: 4px solid var(--sky); }
     .camp-card.status-rejected { opacity: 0.56; background: #F9F8F6; }
-    .camp-card.status-rejected:hover { opacity: 0.92; }
+    .camp-card.is-final-choice {
+      border: 2px solid var(--pine-mid);
+      background: linear-gradient(180deg, #F6FBF7 0%, #FFFFFF 100%);
+    }
 
-    .card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
+    .card-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
     .card-title-wrap { min-width: 0; }
-    .card-title {
-      font-size: 0.96rem;
-      font-weight: 700;
-      color: var(--pine-deep);
-      line-height: 1.35;
-    }
-    .card-sub {
-      font-size: 0.74rem;
-      color: var(--text-muted);
-      margin-top: 2px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .card-title { font-size: 0.94rem; font-weight: 700; color: var(--pine-deep); line-height: 1.35; }
+    .card-sub { font-size: 0.73rem; color: var(--text-muted); margin-top: 2px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .card-rating { color: var(--amber); font-weight: 600; }
 
     .status-chip {
-      font-size: 0.7rem;
-      padding: 3px 9px;
-      border-radius: 12px;
-      font-weight: 600;
-      white-space: nowrap;
-      flex-shrink: 0;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
+      font-size: 0.69rem; padding: 3px 9px; border-radius: 12px; font-weight: 600;
+      white-space: nowrap; flex-shrink: 0; display: inline-flex; align-items: center; gap: 4px;
     }
+    .chip-selected { background: var(--pine-deep); color: #FDE68A; border: 1px solid var(--pine-deep); }
     .chip-none { background: var(--sand-bg); color: var(--text-muted); border: 1px solid var(--sand-border); }
     .chip-fav { background: var(--amber-light); color: var(--amber); border: 1px solid #FCD34D; }
     .chip-consider { background: var(--sky-light); color: var(--sky); border: 1px solid #BAE6FD; }
     .chip-reject { background: var(--red-light); color: var(--red-soft); border: 1px solid #FECACA; }
 
     .spec-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px 10px;
-      padding: 8px 0;
-      border-top: 1px solid #F3F0EA;
-      border-bottom: 1px solid #F3F0EA;
-      font-size: 0.76rem;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px;
+      padding: 8px 0; border-top: 1px solid #F3F0EA; border-bottom: 1px solid #F3F0EA; font-size: 0.75rem;
     }
-    .spec-item {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      color: var(--text-main);
-      min-width: 0;
-    }
-    .spec-item i {
-      width: 14px;
-      text-align: center;
-      font-size: 0.75rem;
-      color: var(--pine-sage);
-      flex-shrink: 0;
-    }
+    .spec-item { display: flex; align-items: center; gap: 6px; color: var(--text-main); min-width: 0; }
+    .spec-item i { width: 14px; text-align: center; font-size: 0.74rem; color: var(--pine-sage); flex-shrink: 0; }
     .spec-item.spec-hot i, .spec-item.spec-hot span { color: var(--red-soft); font-weight: 600; }
     .spec-item.spec-warn i, .spec-item.spec-warn span { color: #C2410C; font-weight: 600; }
     .spec-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     .card-footer-preview {
-      margin-top: 8px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.74rem;
+      margin-top: 8px; display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.74rem;
     }
     .note-snippet {
-      flex: 1;
-      min-width: 0;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      color: #78350F;
-      background: #FFFBEB;
-      padding: 3px 8px;
-      border-radius: 6px;
-      border-left: 3px solid var(--amber-bright);
+      flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      color: #78350F; background: #FFFBEB; padding: 3px 8px; border-radius: 6px; border-left: 3px solid var(--amber-bright);
     }
     .note-empty-hint { color: var(--text-muted); font-size: 0.72rem; }
-    .btn-open-detail {
-      color: var(--pine-deep);
-      font-weight: 600;
-      font-size: 0.74rem;
-      white-space: nowrap;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
+    .btn-open-detail { color: var(--pine-deep); font-weight: 600; font-size: 0.74rem; white-space: nowrap; display: inline-flex; align-items: center; gap: 4px; }
 
-    /* Right Map Panel */
+    /* =========================
+       RIGHT MAP PANEL
+       ========================= */
     #map-container { flex: 1; height: 100%; position: relative; }
     #map { width: 100%; height: 100%; }
 
@@ -504,17 +1010,18 @@
       left: 54px;
       z-index: 800;
       display: flex;
-      gap: 8px;
+      gap: 7px;
       flex-wrap: wrap;
+      max-width: calc(100% - 70px);
     }
     .map-toggle-btn {
       background: #ffffff;
       border: 1px solid var(--sand-border);
-      padding: 7px 13px;
+      padding: 7px 12px;
       border-radius: 8px;
       box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
       cursor: pointer;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 600;
       color: var(--pine-deep);
       display: inline-flex;
@@ -524,8 +1031,75 @@
       transition: background-color 0.18s, transform 0.18s;
     }
     .map-toggle-btn:hover { background: var(--sand-bg); transform: translateY(-1px); }
+    .map-toggle-btn.gps-active { background: var(--sky-light); border-color: var(--sky); color: var(--sky); }
+    .map-toggle-btn.mobile-only { display: none; }
 
-    /* Floating Bottom Compare Bar */
+    /* Map Legend Chip */
+    .map-day-legend {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 800;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--sand-border);
+      border-radius: 10px;
+      padding: 6px 10px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+    .legend-item { display: inline-flex; align-items: center; gap: 5px; }
+
+    /* Floating Bottom Map HUD (Next Stop Bar) */
+    .floating-next-hud {
+      position: absolute;
+      bottom: 18px;
+      left: 16px;
+      right: 16px;
+      max-width: 480px;
+      z-index: 850;
+      background: rgba(27, 67, 50, 0.95);
+      backdrop-filter: blur(10px);
+      color: #ffffff;
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 14px;
+      padding: 10px 12px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.24);
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .floating-next-hud.visible { display: flex; }
+    .hud-info { min-width: 0; flex: 1; cursor: pointer; }
+    .hud-label { font-size: 0.67rem; font-weight: 700; color: #FDE68A; letter-spacing: 0.02em; }
+    .hud-name {
+      font-size: 0.86rem; font-weight: 700; color: #ffffff;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .hud-sub {
+      font-size: 0.7rem; color: rgba(255,255,255,0.82);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .hud-actions { display: flex; gap: 6px; flex-shrink: 0; }
+    .hud-btn-nav {
+      background: #F59E0B; color: #1C1917; border: none; border-radius: 8px;
+      padding: 7px 11px; font-size: 0.75rem; font-weight: 700; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 5px; cursor: pointer;
+    }
+    .hud-btn-nav:hover { background: #FBBF24; }
+    .hud-btn-done {
+      background: #ffffff; color: var(--pine-deep); border: none; border-radius: 8px;
+      padding: 7px 10px; font-size: 0.75rem; font-weight: 700; cursor: pointer; font-family: inherit;
+    }
+    .hud-btn-done:hover { background: var(--pine-light); }
+
+    /* Floating Bottom Compare Bar (Camps Mode) */
     .floating-compare-bar {
       position: absolute;
       bottom: 22px;
@@ -546,34 +1120,27 @@
     }
     .floating-compare-bar.visible { display: flex; }
     .floating-compare-btn {
-      background: var(--pine-deep);
-      color: #ffffff;
-      border: none;
-      border-radius: 999px;
-      padding: 6px 14px;
-      font-size: 0.75rem;
-      font-weight: 600;
-      cursor: pointer;
-      font-family: inherit;
+      background: var(--pine-deep); color: #ffffff; border: none; border-radius: 999px;
+      padding: 6px 14px; font-size: 0.75rem; font-weight: 600; cursor: pointer; font-family: inherit;
     }
     .floating-compare-btn:hover { background: var(--pine-mid); }
 
-    /* Floating Detail & Notes Drawer */
+    /* Floating Detail Drawer (Shared by Stop Detail & Camp Detail) */
     #detail-drawer {
       position: absolute;
       top: 14px;
       right: 14px;
       bottom: 14px;
-      width: 410px;
+      width: 420px;
       max-width: calc(100% - 28px);
       background: #ffffff;
       border: 1px solid var(--sand-border);
       border-radius: 14px;
-      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.16);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.18);
       z-index: 950;
       display: flex;
       flex-direction: column;
-      transform: translateX(450px);
+      transform: translateX(460px);
       opacity: 0;
       pointer-events: none;
       transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.22s ease;
@@ -594,261 +1161,152 @@
       gap: 8px;
     }
     .drawer-header-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;
     }
-    .drawer-title {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--pine-deep);
-      line-height: 1.35;
-    }
+    .drawer-title { font-size: 1.04rem; font-weight: 700; color: var(--pine-deep); line-height: 1.35; }
     .drawer-meta {
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      margin-top: 3px;
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 6px;
+      font-size: 0.75rem; color: var(--text-muted); margin-top: 3px;
+      display: flex; align-items: center; flex-wrap: wrap; gap: 6px;
     }
-    .drawer-nav-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
+    .drawer-nav-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .drawer-nav-btn {
-      flex: 1;
-      padding: 5px 10px;
-      border-radius: 7px;
-      border: 1px solid var(--sand-border);
-      background: #ffffff;
-      color: var(--text-main);
-      font-size: 0.73rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      font-family: inherit;
+      flex: 1; padding: 6px 10px; border-radius: 7px; border: 1px solid var(--sand-border);
+      background: #ffffff; color: var(--text-main); font-size: 0.73rem; font-weight: 600;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 5px; font-family: inherit;
     }
     .drawer-nav-btn:hover { background: var(--pine-tint); border-color: var(--pine-mid); color: var(--pine-deep); }
     .drawer-close {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      border: 1px solid var(--sand-border);
-      background: #ffffff;
-      color: var(--text-muted);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1rem;
-      flex-shrink: 0;
+      width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--sand-border);
+      background: #ffffff; color: var(--text-muted); cursor: pointer;
+      display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0;
     }
     .drawer-close:hover { background: var(--red-light); color: var(--red-soft); border-color: #FECACA; }
 
     .drawer-body {
-      flex: 1;
-      overflow-y: auto;
-      padding: 14px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
+      flex: 1; overflow-y: auto; padding: 14px 16px; display: flex; flex-direction: column; gap: 12px;
     }
-
-    /* 2x2 Highlight Grid inside Drawer */
-    .drawer-highlights {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
+    .drawer-highlights { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .hl-card {
-      background: var(--sand-bg);
-      border: 1px solid var(--sand-border);
-      border-radius: 8px;
-      padding: 8px 10px;
-      font-size: 0.74rem;
+      background: var(--sand-bg); border: 1px solid var(--sand-border); border-radius: 8px;
+      padding: 8px 10px; font-size: 0.74rem;
     }
-    .hl-label { color: var(--text-muted); font-size: 0.69rem; margin-bottom: 2px; }
-    .hl-val { font-weight: 700; color: var(--text-main); }
+    .hl-label { color: var(--text-muted); font-size: 0.68rem; margin-bottom: 2px; }
+    .hl-val { font-weight: 700; color: var(--text-main); line-height: 1.35; }
     .hl-val.hot { color: var(--red-soft); }
     .hl-val.warn { color: #C2410C; }
 
+    .stop-action-strip {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+    }
+    .stop-state-btn {
+      padding: 8px 10px; border-radius: 8px; border: 1px solid var(--sand-border);
+      background: #ffffff; color: var(--text-main); font-size: 0.76rem; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      font-family: inherit; transition: all 0.16s ease;
+    }
+    .stop-state-btn:hover { border-color: var(--pine-mid); background: var(--pine-tint); }
+    .stop-state-btn.is-done { background: var(--pine-mid); border-color: var(--pine-mid); color: #ffffff; }
+    .stop-state-btn.is-target { background: var(--amber-light); border-color: var(--amber-bright); color: var(--amber); }
+
+    .drawer-address-box {
+      background: #ffffff; border: 1px solid var(--sand-border); border-radius: 9px;
+      padding: 9px 11px; font-size: 0.76rem; display: flex; flex-direction: column; gap: 6px;
+    }
+    .addr-line { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .addr-copy-btn {
+      border: 1px solid var(--sand-border); background: var(--sand-bg); color: var(--pine-deep);
+      border-radius: 6px; padding: 3px 8px; font-size: 0.7rem; font-weight: 600; cursor: pointer;
+      white-space: nowrap; font-family: inherit;
+    }
+    .addr-copy-btn:hover { background: var(--pine-tint); }
+    .contact-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .contact-chip {
+      display: inline-flex; align-items: center; gap: 5px; font-size: 0.72rem; font-weight: 600;
+      padding: 4px 9px; border-radius: 999px; background: var(--pine-tint); color: var(--pine-deep);
+      text-decoration: none; border: 1px solid var(--pine-light); cursor: pointer; font-family: inherit;
+    }
+    .contact-chip:hover { background: var(--pine-light); }
+
+    .drawer-bullets {
+      display: flex; flex-direction: column; gap: 8px; font-size: 0.79rem; line-height: 1.55;
+    }
+    .drawer-bullet-item {
+      display: flex; gap: 8px; align-items: flex-start;
+      background: #FAF9F7; border: 1px solid #EFECE6; border-radius: 8px; padding: 8px 10px;
+    }
+    .drawer-bullet-item i { color: var(--pine-mid); margin-top: 4px; flex-shrink: 0; font-size: 0.74rem; }
+
     /* Status & Notes inside Drawer */
     .drawer-review-section {
-      background: var(--sand-bg);
-      border: 1px solid var(--sand-border);
-      border-radius: 10px;
-      padding: 12px;
+      background: var(--sand-bg); border: 1px solid var(--sand-border); border-radius: 10px; padding: 12px;
     }
     .review-section-title {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--pine-deep);
-      margin-bottom: 8px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      font-size: 0.78rem; font-weight: 700; color: var(--pine-deep); margin-bottom: 8px;
+      display: flex; justify-content: space-between; align-items: center;
     }
-    .status-pills {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-      margin-bottom: 10px;
-    }
+    .status-pills { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 10px; }
     .status-pill {
-      border: 1px solid var(--sand-border);
-      background: #ffffff;
-      border-radius: 8px;
-      padding: 7px 4px;
-      font-size: 0.73rem;
-      font-weight: 600;
-      cursor: pointer;
-      text-align: center;
-      color: var(--text-muted);
-      transition: all 0.15s;
-      font-family: inherit;
+      border: 1px solid var(--sand-border); background: #ffffff; border-radius: 8px; padding: 7px 4px;
+      font-size: 0.73rem; font-weight: 600; cursor: pointer; text-align: center; color: var(--text-muted); font-family: inherit;
     }
-    .status-pill:hover { border-color: var(--pine-mid); }
     .status-pill.active[data-status="none"] { background: #E5E7EB; border-color: #9CA3AF; color: var(--text-main); }
     .status-pill.active[data-status="favorite"] { background: var(--amber-light); border-color: var(--amber-bright); color: var(--amber); }
     .status-pill.active[data-status="considering"] { background: var(--sky-light); border-color: var(--sky); color: var(--sky); }
     .status-pill.active[data-status="rejected"] { background: var(--red-light); border-color: var(--red-soft); color: var(--red-soft); }
 
-    /* Quick Tag Chips */
-    .quick-tags-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-      margin-bottom: 8px;
-    }
+    .quick-tags-row { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
     .quick-tag-btn {
-      border: 1px dashed #CBD5E1;
-      background: #ffffff;
-      color: var(--text-muted);
-      border-radius: 6px;
-      padding: 3px 8px;
-      font-size: 0.69rem;
-      font-weight: 500;
-      cursor: pointer;
-      font-family: inherit;
+      border: 1px dashed #CBD5E1; background: #ffffff; color: var(--text-muted);
+      border-radius: 6px; padding: 3px 8px; font-size: 0.69rem; font-weight: 500; cursor: pointer; font-family: inherit;
     }
-    .quick-tag-btn:hover {
-      border-color: var(--pine-deep);
-      color: var(--pine-deep);
-      background: var(--pine-tint);
-    }
+    .quick-tag-btn:hover { border-color: var(--pine-deep); color: var(--pine-deep); background: var(--pine-tint); }
 
     .review-textarea {
-      width: 100%;
-      min-height: 76px;
-      max-height: 180px;
-      border: 1px solid var(--sand-border);
-      border-radius: 8px;
-      padding: 8px 10px;
-      font-size: 0.8rem;
-      line-height: 1.5;
-      font-family: inherit;
-      resize: vertical;
-      background: #ffffff;
-      color: var(--text-main);
+      width: 100%; min-height: 68px; max-height: 160px; border: 1px solid var(--sand-border);
+      border-radius: 8px; padding: 8px 10px; font-size: 0.79rem; line-height: 1.5;
+      font-family: inherit; resize: vertical; background: #ffffff; color: var(--text-main);
     }
-    .review-textarea:focus {
-      outline: none;
-      border-color: var(--pine-deep);
-      box-shadow: 0 0 0 2px rgba(27, 67, 50, 0.1);
-    }
-    .review-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 6px;
-    }
+    .review-textarea:focus { outline: none; border-color: var(--pine-deep); box-shadow: 0 0 0 2px rgba(27, 67, 50, 0.1); }
+    .review-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; }
     .save-indicator { font-size: 0.7rem; color: var(--pine-mid); font-weight: 500; }
     .save-indicator.saving { color: var(--amber-bright); }
     .btn-note-mini {
-      padding: 5px 10px;
-      border-radius: 6px;
-      font-size: 0.71rem;
-      font-weight: 600;
-      cursor: pointer;
-      border: 1px solid var(--sand-border);
-      background: #ffffff;
-      color: var(--text-main);
-      font-family: inherit;
+      padding: 5px 10px; border-radius: 6px; font-size: 0.71rem; font-weight: 600; cursor: pointer;
+      border: 1px solid var(--sand-border); background: #ffffff; color: var(--text-main); font-family: inherit;
     }
     .btn-note-mini.save { background: var(--pine-tint); color: var(--pine-deep); border-color: var(--pine-light); }
     .btn-note-mini.clear:hover { background: var(--red-light); color: var(--red-soft); border-color: #FECACA; }
 
-    /* Drawer Specs */
-    .drawer-specs {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      font-size: 0.8rem;
-      line-height: 1.55;
-    }
+    .drawer-specs { display: flex; flex-direction: column; gap: 10px; font-size: 0.8rem; line-height: 1.55; }
     .drawer-spec-row { display: flex; gap: 10px; align-items: flex-start; }
     .drawer-spec-row i { width: 18px; margin-top: 4px; color: var(--pine-mid); text-align: center; flex-shrink: 0; }
     .drawer-callout {
-      padding: 10px 12px;
-      background: #FFFBEB;
-      border-left: 3px solid var(--amber-bright);
-      border-radius: 6px;
-      font-size: 0.76rem;
-      color: #78350F;
-      line-height: 1.5;
+      padding: 10px 12px; background: #FFFBEB; border-left: 3px solid var(--amber-bright);
+      border-radius: 6px; font-size: 0.76rem; color: #78350F; line-height: 1.5;
     }
     .drawer-callout a { color: var(--amber); font-weight: 600; }
 
     .drawer-footer {
-      padding: 12px 16px;
-      border-top: 1px solid var(--sand-border);
-      background: #ffffff;
-      border-radius: 0 0 14px 14px;
-      display: flex;
-      gap: 8px;
+      padding: 12px 16px; border-top: 1px solid var(--sand-border); background: #ffffff;
+      border-radius: 0 0 14px 14px; display: flex; gap: 8px;
     }
     .drawer-btn {
-      flex: 1;
-      text-align: center;
-      padding: 10px 12px;
-      border-radius: 8px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      cursor: pointer;
-      transition: transform 0.15s ease, background-color 0.15s ease;
+      flex: 1; text-align: center; padding: 10px 12px; border-radius: 8px; font-size: 0.8rem;
+      font-weight: 700; text-decoration: none; display: inline-flex; align-items: center;
+      justify-content: center; gap: 6px; cursor: pointer; transition: transform 0.15s ease, background-color 0.15s ease;
     }
     .drawer-btn-map { background: var(--sand-bg); color: var(--pine-deep); border: 1px solid var(--sand-border); }
     .drawer-btn-map:hover { background: var(--pine-tint); }
     .drawer-btn-book { background: var(--pine-deep); color: #ffffff; border: 1px solid var(--pine-deep); }
     .drawer-btn-book:hover { background: var(--pine-mid); }
+    .drawer-btn-nav { background: var(--amber-bright); color: #ffffff; border: 1px solid var(--amber-bright); }
+    .drawer-btn-nav:hover { background: var(--amber); }
 
-    /* Custom Leaflet Marker Pins */
+    /* Custom Leaflet Markers */
     .custom-marker {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      color: white;
-      font-weight: 700;
-      font-size: 12px;
-      box-shadow: 0 3px 8px rgba(0,0,0,0.3);
-      border: 2px solid white;
-      transition: transform 0.2s;
+      display: flex; align-items: center; justify-content: center;
+      width: 32px; height: 32px; border-radius: 50%; color: white; font-weight: 700; font-size: 12px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.3); border: 2px solid white; transition: transform 0.2s;
     }
     .marker-hot { background-color: #C2410C; }
     .marker-std { background-color: #1B4332; }
@@ -860,200 +1318,180 @@
     .marker-consider { background-color: #0369A1 !important; }
     .marker-reject { background-color: #9CA3AF !important; opacity: 0.48; }
 
+    /* Itinerary Markers */
+    .itin-marker {
+      display: flex; align-items: center; justify-content: center;
+      width: 34px; height: 34px; border-radius: 50%; color: #ffffff;
+      font-weight: 700; font-size: 12px; border: 2.5px solid #ffffff;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.32); position: relative;
+      font-family: var(--font-sans);
+    }
+    .itin-marker.day-1 { background: #1B4332; }
+    .itin-marker.day-2 { background: #D97706; }
+    .itin-marker.day-3 { background: #0369A1; }
+    .itin-marker.is-camp {
+      width: 38px; height: 38px; font-size: 14px;
+      background: linear-gradient(135deg, #1B4332 0%, #D97706 100%);
+      border-color: #FDE68A;
+    }
+    .itin-marker.is-visited {
+      opacity: 0.58;
+      filter: saturate(0.5);
+    }
+    .itin-marker.is-next {
+      transform: scale(1.18);
+      box-shadow: 0 0 0 5px rgba(245, 158, 11, 0.45), 0 4px 14px rgba(0,0,0,0.38);
+      z-index: 900;
+    }
+    .itin-marker.is-next::after {
+      content: 'NEXT';
+      position: absolute;
+      top: -17px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #D97706;
+      color: #ffffff;
+      font-size: 9px;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 999px;
+      white-space: nowrap;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+    }
+
+    .gps-pulse-dot {
+      width: 16px; height: 16px; border-radius: 50%;
+      background: #2563EB; border: 3px solid #ffffff;
+      box-shadow: 0 0 0 6px rgba(37, 99, 235, 0.28);
+    }
+
     /* Custom Popup */
     .leaflet-popup-content-wrapper { border-radius: 10px; padding: 4px; box-shadow: 0 4px 16px rgba(0,0,0,0.18); }
     .popup-container { padding: 6px 4px; min-width: 210px; font-family: var(--font-sans); }
-    .popup-title { font-size: 0.92rem; font-weight: 700; color: var(--pine-deep); margin-bottom: 4px; }
-    .popup-row { font-size: 0.75rem; margin-bottom: 3px; color: var(--text-main); }
+    .popup-title { font-size: 0.9rem; font-weight: 700; color: var(--pine-deep); margin-bottom: 4px; }
+    .popup-row { font-size: 0.74rem; margin-bottom: 3px; color: var(--text-main); }
+    .popup-nav-btn {
+      display: inline-flex; align-items: center; gap: 5px; margin-top: 5px;
+      padding: 5px 10px; border-radius: 6px; background: var(--pine-deep); color: #ffffff !important;
+      text-decoration: none; font-size: 0.73rem; font-weight: 600;
+    }
 
     /* Toast */
     #toast {
-      position: fixed;
-      bottom: 24px;
-      left: 50%;
-      transform: translateX(-50%) translateY(100px);
-      background: var(--pine-deep);
-      color: #ffffff;
-      padding: 10px 20px;
-      border-radius: 24px;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.25);
-      font-size: 0.84rem;
-      font-weight: 500;
-      z-index: 99999;
-      opacity: 0;
-      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      pointer-events: none;
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(100px);
+      background: var(--pine-deep); color: #ffffff; padding: 10px 20px; border-radius: 24px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.25); font-size: 0.84rem; font-weight: 500;
+      z-index: 99999; opacity: 0; transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      display: flex; align-items: center; gap: 8px; pointer-events: none;
     }
     #toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
 
     /* Modals */
     .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 20, 0.5);
-      backdrop-filter: blur(3px);
-      z-index: 10000;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
+      position: fixed; inset: 0; background: rgba(15, 23, 20, 0.5); backdrop-filter: blur(3px);
+      z-index: 10000; display: none; align-items: center; justify-content: center; padding: 16px;
     }
     .modal-overlay.active { display: flex; }
     .modal-content {
-      background: #ffffff;
-      border-radius: 14px;
-      max-width: 480px;
-      width: 100%;
-      padding: 20px;
-      box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+      background: #ffffff; border-radius: 14px; max-width: 480px; width: 100%;
+      padding: 20px; box-shadow: 0 15px 40px rgba(0,0,0,0.25);
     }
     .compare-modal-content {
-      background: #ffffff;
-      border-radius: 14px;
-      max-width: 1120px;
-      width: 96vw;
-      max-height: 88vh;
-      display: flex;
-      flex-direction: column;
-      padding: 20px;
-      box-shadow: 0 18px 48px rgba(0,0,0,0.28);
+      background: #ffffff; border-radius: 14px; max-width: 1120px; width: 96vw; max-height: 88vh;
+      display: flex; flex-direction: column; padding: 20px; box-shadow: 0 18px 48px rgba(0,0,0,0.28);
     }
     .modal-title {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--pine-deep);
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+      font-size: 1.05rem; font-weight: 700; color: var(--pine-deep); margin-bottom: 10px;
+      display: flex; align-items: center; justify-content: space-between;
     }
     .modal-desc { font-size: 0.78rem; color: var(--text-muted); margin-bottom: 12px; line-height: 1.5; }
     .modal-textarea {
-      width: 100%;
-      height: 130px;
-      font-family: monospace;
-      font-size: 0.75rem;
-      border: 1px solid var(--sand-border);
-      border-radius: 8px;
-      padding: 8px;
-      margin-bottom: 12px;
+      width: 100%; height: 140px; font-family: monospace; font-size: 0.75rem;
+      border: 1px solid var(--sand-border); border-radius: 8px; padding: 8px; margin-bottom: 12px;
     }
     .modal-btns { display: flex; justify-content: flex-end; gap: 8px; }
     .modal-btn {
-      padding: 8px 15px;
-      border-radius: 8px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
-      font-family: inherit;
+      padding: 8px 15px; border-radius: 8px; font-size: 0.78rem; font-weight: 600; cursor: pointer; font-family: inherit;
     }
     .modal-btn-cancel { border: 1px solid var(--sand-border); background: #ffffff; color: var(--text-main); }
     .modal-btn-primary { border: none; background: var(--pine-deep); color: #ffffff; }
 
-    .compare-toolbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
+    .compare-toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
     .compare-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
     .compare-tab {
-      padding: 6px 13px;
-      border-radius: 20px;
-      font-size: 0.76rem;
-      font-weight: 600;
-      border: 1px solid var(--sand-border);
-      background: var(--sand-bg);
-      color: var(--text-muted);
-      cursor: pointer;
-      font-family: inherit;
+      padding: 6px 13px; border-radius: 20px; font-size: 0.76rem; font-weight: 600;
+      border: 1px solid var(--sand-border); background: var(--sand-bg); color: var(--text-muted); cursor: pointer; font-family: inherit;
     }
     .compare-tab.active { background: var(--pine-deep); color: #ffffff; border-color: var(--pine-deep); }
     .compare-table-wrap { flex: 1; overflow: auto; border: 1px solid var(--sand-border); border-radius: 10px; }
     .compare-table { width: 100%; border-collapse: collapse; font-size: 0.78rem; text-align: left; }
     .compare-table th {
-      position: sticky;
-      top: 0;
-      background: var(--sand-bg);
-      color: var(--pine-deep);
-      font-weight: 700;
-      padding: 10px;
-      border-bottom: 2px solid var(--sand-border);
-      white-space: nowrap;
-      z-index: 2;
+      position: sticky; top: 0; background: var(--sand-bg); color: var(--pine-deep);
+      font-weight: 700; padding: 10px; border-bottom: 2px solid var(--sand-border); white-space: nowrap; z-index: 2;
     }
     .compare-table td { padding: 10px; border-bottom: 1px solid #F3F0EA; vertical-align: top; line-height: 1.45; }
     .compare-table tr:hover { background: #FAF8F5; }
     .compare-table tr.row-fav { background: #FFFDF5; }
     .compare-table tr.row-reject { opacity: 0.52; background: #FAFAFA; }
     .table-status-select {
-      padding: 5px 7px;
-      border-radius: 6px;
-      border: 1px solid var(--sand-border);
-      font-size: 0.74rem;
-      font-weight: 600;
-      cursor: pointer;
-      background: #ffffff;
-      font-family: inherit;
+      padding: 5px 7px; border-radius: 6px; border: 1px solid var(--sand-border);
+      font-size: 0.74rem; font-weight: 600; cursor: pointer; background: #ffffff; font-family: inherit;
     }
     .table-camp-link { color: var(--pine-deep); font-weight: 700; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
     .table-note-preview {
-      background: #FFFBEB;
-      border-left: 3px solid var(--amber-bright);
-      padding: 4px 7px;
-      border-radius: 4px;
-      margin-bottom: 4px;
-      font-size: 0.74rem;
-      color: #78350F;
-      white-space: pre-wrap;
+      background: #FFFBEB; border-left: 3px solid var(--amber-bright); padding: 4px 7px;
+      border-radius: 4px; margin-bottom: 4px; font-size: 0.74rem; color: #78350F; white-space: pre-wrap;
     }
 
-    .empty-state {
-      text-align: center;
-      padding: 36px 20px;
-      color: var(--text-muted);
-      font-size: 0.85rem;
-    }
+    .empty-state { text-align: center; padding: 36px 20px; color: var(--text-muted); font-size: 0.85rem; }
     .empty-state i { font-size: 2rem; color: #9CA3AF; margin-bottom: 10px; display: block; }
 
     @media (max-width: 900px) {
-      .topbar { padding: 0 10px; gap: 8px; }
+      .topbar { padding: 0 10px; gap: 8px; height: 54px; min-height: 54px; }
       .brand { gap: 8px; }
-      .brand-icon { width: 30px; height: 30px; font-size: 0.85rem; }
-      .brand-text h1 { font-size: 0.88rem; }
+      .brand-icon { width: 32px; height: 32px; font-size: 0.88rem; }
+      .brand-text h1 { font-size: 0.86rem; }
       .brand-sub { display: none; }
       .topbar-actions { gap: 6px; }
       .top-btn span { display: none; }
       .top-btn {
-        padding: 0;
-        width: 38px;
-        height: 38px;
-        min-height: 38px;
-        min-width: 38px;
-        justify-content: center;
+        padding: 0; width: 38px; height: 38px; min-height: 38px; min-width: 38px; justify-content: center;
       }
-      .workspace { flex-direction: column-reverse; }
-      #sidebar { width: 100%; min-width: 100%; height: 60%; border-right: none; border-top: 1px solid var(--sand-border); }
-      #map-container { height: 40%; }
+      .workspace {
+        flex-direction: column-reverse;
+        height: calc(100vh - 54px);
+        height: calc(100dvh - 54px);
+      }
+      #sidebar {
+        width: 100%; min-width: 100%; height: 62%;
+        border-right: none; border-top: 1px solid var(--sand-border);
+        transition: height 0.25s ease;
+      }
+      #map-container { height: 38%; transition: height 0.25s ease; }
+      body.mobile-map-expanded #map-container { height: 68%; }
+      body.mobile-map-expanded #sidebar { height: 32%; }
+      .map-toggle-btn.mobile-only { display: inline-flex; }
+      .map-day-legend { display: none; }
+      .mode-switcher { padding: 8px 10px; gap: 5px; }
+      .mode-tab { font-size: 0.72rem; padding: 7px 4px; gap: 4px; white-space: nowrap; }
+      .mode-tab i { font-size: 0.7rem; }
+      .mode-badge { font-size: 0.62rem; padding: 1px 5px; }
+      .next-stop-wrap { padding: 10px 12px 9px; }
+      .next-stop-card { padding: 11px 12px; }
+      .next-btn-nav, .next-btn-done { font-size: 0.73rem; padding: 8px 6px; white-space: nowrap; }
+      .next-btn-icon { width: 32px; height: 32px; }
+      .floating-next-hud {
+        display: none !important;
+        bottom: 10px; left: 10px; right: 10px; padding: 8px 10px;
+      }
+      body.mobile-map-expanded .floating-next-hud.visible { display: flex !important; }
+      .floating-next-hud .hud-sub { display: none; }
       #detail-drawer {
-        position: fixed;
-        top: 56px;
-        right: 0;
-        bottom: 0;
-        left: 0;
-        width: 100%;
-        max-width: 100%;
-        border-radius: 0;
-        z-index: 1200;
+        position: fixed; top: 54px; right: 0; bottom: 0; left: 0;
+        width: 100%; max-width: 100%; border-radius: 0; z-index: 1200;
       }
       .floating-compare-bar { bottom: 10px; left: 10px; }
-      .filter-btn, .drawer-btn, .status-pill, .drawer-nav-btn { min-height: 42px; }
-      .filter-pills { gap: 8px; }
+      .filter-btn, .drawer-btn, .status-pill, .drawer-nav-btn, .mode-tab, .day-pill { min-height: 36px; }
     }
   </style>
 </head>
@@ -1064,27 +1502,34 @@
     <div class="brand">
       <div class="brand-icon"><i class="fa-solid fa-campground" aria-hidden="true"></i></div>
       <div class="brand-text">
-        <h1>2026/12/11~12/13 桃竹苗 1帳包區露營選物</h1>
-        <div class="brand-sub">開闊山嵐雲海 ✕ 極淨衛浴 ✕ 12/11 週五正常營業</div>
+        <h1>2026/12/11~12/13 南庄・慢生活 慶生露營行程</h1>
+        <div class="brand-sub">已選定 #02 D區雙人輕露營 ✕ 妞妞生日慶生夜 ✕ 下一站去哪裡與地圖導航</div>
       </div>
     </div>
     <div class="topbar-actions">
-      <button class="top-btn top-btn-compare" onclick="openCompareModal()" title="並排比較所有營區規格與筆記" aria-label="開啟決選比較表">
-        <i class="fa-solid fa-table-columns" aria-hidden="true"></i> <span>決選比較表</span>
+      <button class="top-btn top-btn-next" onclick="jumpToNextStop()" title="立刻查看並聚焦下一站" aria-label="下一站去哪裡">
+        <i class="fa-solid fa-location-arrow" aria-hidden="true"></i> <span>下一站</span>
       </button>
-      <button class="top-btn top-btn-copy" onclick="copyAllReviewSummary()" title="一鍵複製所有評估筆記摘要" aria-label="一鍵複製評估摘要">
-        <i class="fa-solid fa-clipboard-check" aria-hidden="true"></i> <span>複製摘要</span>
+      <button class="top-btn top-btn-light" onclick="copyItinerarySummary()" title="一鍵複製完整行程與進度到 LINE" aria-label="複製行程摘要">
+        <i class="fa-solid fa-clipboard-check" aria-hidden="true"></i> <span>複製行程</span>
       </button>
       <div class="tools-dropdown-wrap">
-        <button class="top-btn" onclick="toggleToolsMenu(event)" title="同步與備份工具" aria-label="開啟同步與備份選單">
-          <i class="fa-solid fa-sliders" aria-hidden="true"></i> <span>同步 / 備份</span>
+        <button class="top-btn" onclick="toggleToolsMenu(event)" title="同步、備份與比較表" aria-label="開啟更多工具">
+          <i class="fa-solid fa-sliders" aria-hidden="true"></i> <span>同步 / 更多</span>
         </button>
         <div class="tools-dropdown" id="tools-dropdown">
           <button class="dropdown-item" onclick="openSyncModal(); closeToolsMenu();">
             <i class="fa-solid fa-qrcode" aria-hidden="true"></i> 跨裝置 QR Code 同步
           </button>
           <button class="dropdown-item" onclick="toggleBackupModal(); closeToolsMenu();">
-            <i class="fa-solid fa-floppy-disk" aria-hidden="true"></i> 筆記 JSON 備份 / 還原
+            <i class="fa-solid fa-floppy-disk" aria-hidden="true"></i> 行程＆筆記 JSON 備份
+          </button>
+          <div class="dropdown-divider"></div>
+          <button class="dropdown-item" onclick="openCompareModal(); closeToolsMenu();">
+            <i class="fa-solid fa-table-columns" aria-hidden="true"></i> 原 10 大營地比較表
+          </button>
+          <button class="dropdown-item" onclick="copyAllReviewSummary(); closeToolsMenu();">
+            <i class="fa-solid fa-copy" aria-hidden="true"></i> 複製營地評選筆記
           </button>
         </div>
       </div>
@@ -1095,58 +1540,126 @@
   <main class="workspace">
     <!-- Left Panel -->
     <aside id="sidebar">
-      <div class="filter-section">
-        <!-- Search Bar -->
-        <div class="search-box">
-          <i class="fa-solid fa-magnifying-glass search-icon" aria-hidden="true"></i>
-          <input type="text" id="search-input" class="search-input" placeholder="搜尋營區、地區、營位特色或我的筆記..." oninput="onSearchInput(this.value)" aria-label="搜尋營區">
-          <button type="button" id="search-clear" class="search-clear" onclick="clearSearch()" aria-label="清除搜尋">&times;</button>
+      <!-- 3-Mode Switcher -->
+      <nav class="mode-switcher" aria-label="功能切換">
+        <button type="button" class="mode-tab active" id="mode-tab-itinerary" onclick="switchWorkspaceMode('itinerary')">
+          <i class="fa-solid fa-route" aria-hidden="true"></i>
+          <span>行程導覽</span>
+          <span class="mode-badge" id="badge-itin-prog">0/13</span>
+        </button>
+        <button type="button" class="mode-tab" id="mode-tab-checklist" onclick="switchWorkspaceMode('checklist')">
+          <i class="fa-solid fa-list-check" aria-hidden="true"></i>
+          <span>行前清單</span>
+          <span class="mode-badge" id="badge-check-prog">0/18</span>
+        </button>
+        <button type="button" class="mode-tab" id="mode-tab-camps" onclick="switchWorkspaceMode('camps')">
+          <i class="fa-solid fa-tents" aria-hidden="true"></i>
+          <span>營地留存</span>
+          <span class="mode-badge">#02</span>
+        </button>
+      </nav>
+
+      <!-- PANEL 1: ITINERARY & NEXT STOP -->
+      <div class="sidebar-panel active" id="panel-itinerary">
+        <!-- Next Stop Spotlight Card -->
+        <div class="next-stop-wrap">
+          <div class="next-stop-card" id="next-stop-card"></div>
         </div>
 
-        <!-- Decision Progress Tracker -->
-        <div class="progress-tracker">
-          <div class="progress-label-row">
-            <span id="progress-text">評估進度：0 / 10</span>
-            <span id="progress-breakdown">尚未開始</span>
+        <!-- Day Filter + Multi-Stop Route Strip -->
+        <div class="day-filter-bar">
+          <div class="day-pills">
+            <button type="button" class="day-pill active" id="day-pill-all" onclick="filterItineraryDay('all')">
+              全部 3 天
+            </button>
+            <button type="button" class="day-pill" id="day-pill-1" onclick="filterItineraryDay(1)">
+              <span class="day-dot" style="background:#1B4332;"></span> Day 1 (12/11 慶生)
+            </button>
+            <button type="button" class="day-pill" id="day-pill-2" onclick="filterItineraryDay(2)">
+              <span class="day-dot" style="background:#D97706;"></span> Day 2 (12/12 南庄)
+            </button>
+            <button type="button" class="day-pill" id="day-pill-3" onclick="filterItineraryDay(3)">
+              <span class="day-dot" style="background:#0369A1;"></span> Day 3 (12/13 北返)
+            </button>
           </div>
-          <div class="progress-bar-track" aria-hidden="true">
-            <div class="progress-seg-fav" id="prog-fav" style="width:0%"></div>
-            <div class="progress-seg-consider" id="prog-consider" style="width:0%"></div>
-            <div class="progress-seg-reject" id="prog-reject" style="width:0%"></div>
-          </div>
+          <div class="day-route-toolbar" id="day-route-toolbar"></div>
         </div>
 
-        <!-- Filter Pills -->
-        <div class="filter-pills">
-          <button class="filter-btn active" id="filter-btn-all" onclick="filterCamps('all')">全部 (10)</button>
-          <button class="filter-btn" id="filter-btn-favorite" onclick="filterCamps('favorite')"><i class="fa-solid fa-star" style="color:#D97706;"></i> 首選 (<span id="count-fav">0</span>)</button>
-          <button class="filter-btn" id="filter-btn-considering" onclick="filterCamps('considering')"><i class="fa-solid fa-clock" style="color:#0369A1;"></i> 考慮 (<span id="count-consider">0</span>)</button>
-          <button class="filter-btn" id="filter-btn-pending" onclick="filterCamps('pending')"><i class="fa-regular fa-eye"></i> 待評估 (<span id="count-pending">10</span>)</button>
-          <button class="filter-btn" id="filter-btn-hasnotes" onclick="filterCamps('hasnotes')"><i class="fa-solid fa-pen"></i> 有筆記 (<span id="count-notes">0</span>)</button>
-          <button class="filter-btn" id="filter-btn-hotwater" onclick="filterCamps('hotwater')"><i class="fa-solid fa-fire" style="color:#B91C1C;"></i> 水槽熱水 (2)</button>
-          <button class="filter-btn" id="filter-btn-dispenser" onclick="filterCamps('dispenser')"><i class="fa-solid fa-droplet" style="color:#0369A1;"></i> 飲水機 (9)</button>
-          <button class="filter-btn" id="filter-btn-highalt" onclick="filterCamps('highalt')"><i class="fa-solid fa-mountain"></i> 800m+ (8)</button>
-        </div>
-
-        <!-- Sort & Hide Rejected -->
-        <div class="sort-row">
-          <div>
-            <i class="fa-solid fa-arrow-down-wide-short" aria-hidden="true"></i>
-            <select class="sort-select" id="sort-select" onchange="onSortChange(this.value)" aria-label="排序方式">
-              <option value="default">預設順序 (#01~#10)</option>
-              <option value="status">狀態優先 (首選→考慮→未定→淘汰)</option>
-              <option value="altitude">海拔由高到低</option>
-              <option value="amenities">設施齊全度 (熱水＋飲水機)</option>
-            </select>
-          </div>
-          <label class="hide-rejected-label">
-            <input type="checkbox" id="hide-rejected-checkbox" onchange="onHideRejectedChange(this.checked)">
-            <span>隱藏已淘汰 (<span id="count-reject">0</span>)</span>
-          </label>
-        </div>
+        <!-- Timeline List -->
+        <div id="itinerary-list"></div>
       </div>
 
-      <div id="camp-list"></div>
+      <!-- PANEL 2: PRE-TRIP PACKING CHECKLIST -->
+      <div class="sidebar-panel" id="panel-checklist">
+        <div class="checklist-header-box">
+          <div class="progress-tracker">
+            <div class="progress-label-row">
+              <span id="checklist-progress-text">行前準備進度：0 / 18</span>
+              <button type="button" class="btn-note-mini" onclick="resetChecklist()" title="重設勾選狀態">重設勾選</button>
+            </div>
+            <div class="progress-bar-track" aria-hidden="true">
+              <div class="progress-seg-pine" id="checklist-prog-bar" style="width:0%"></div>
+            </div>
+          </div>
+          <form class="checklist-add-row" onsubmit="addCustomChecklistItem(event)">
+            <input type="text" id="custom-check-input" class="checklist-add-input" placeholder="新增自訂裝備或提醒（例：妞妞生日禮物、紅酒）..." aria-label="新增自訂裝備">
+            <button type="submit" class="checklist-add-btn"><i class="fa-solid fa-plus"></i> 新增</button>
+          </form>
+        </div>
+        <div id="checklist-body"></div>
+      </div>
+
+      <!-- PANEL 3: ORIGINAL 10 CAMPS ARCHIVE -->
+      <div class="sidebar-panel" id="panel-camps">
+        <div class="filter-section">
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass search-icon" aria-hidden="true"></i>
+            <input type="text" id="search-input" class="search-input" placeholder="搜尋原評選營區、地區、營位特色或我的筆記..." oninput="onSearchInput(this.value)" aria-label="搜尋營區">
+            <button type="button" id="search-clear" class="search-clear" onclick="clearSearch()" aria-label="清除搜尋">&times;</button>
+          </div>
+
+          <div class="progress-tracker">
+            <div class="progress-label-row">
+              <span id="progress-text">評估進度：0 / 10</span>
+              <span id="progress-breakdown">已定案 #02 南庄・慢生活</span>
+            </div>
+            <div class="progress-bar-track" aria-hidden="true">
+              <div class="progress-seg-fav" id="prog-fav" style="width:0%"></div>
+              <div class="progress-seg-consider" id="prog-consider" style="width:0%"></div>
+              <div class="progress-seg-reject" id="prog-reject" style="width:0%"></div>
+            </div>
+          </div>
+
+          <div class="filter-pills">
+            <button class="filter-btn active" id="filter-btn-all" onclick="filterCamps('all')">全部 (10)</button>
+            <button class="filter-btn" id="filter-btn-favorite" onclick="filterCamps('favorite')"><i class="fa-solid fa-star" style="color:#D97706;"></i> 首選 (<span id="count-fav">0</span>)</button>
+            <button class="filter-btn" id="filter-btn-considering" onclick="filterCamps('considering')"><i class="fa-solid fa-clock" style="color:#0369A1;"></i> 考慮 (<span id="count-consider">0</span>)</button>
+            <button class="filter-btn" id="filter-btn-pending" onclick="filterCamps('pending')"><i class="fa-regular fa-eye"></i> 待評估 (<span id="count-pending">10</span>)</button>
+            <button class="filter-btn" id="filter-btn-hasnotes" onclick="filterCamps('hasnotes')"><i class="fa-solid fa-pen"></i> 有筆記 (<span id="count-notes">0</span>)</button>
+            <button class="filter-btn" id="filter-btn-hotwater" onclick="filterCamps('hotwater')"><i class="fa-solid fa-fire" style="color:#B91C1C;"></i> 水槽熱水 (2)</button>
+            <button class="filter-btn" id="filter-btn-dispenser" onclick="filterCamps('dispenser')"><i class="fa-solid fa-droplet" style="color:#0369A1;"></i> 飲水機 (9)</button>
+            <button class="filter-btn" id="filter-btn-highalt" onclick="filterCamps('highalt')"><i class="fa-solid fa-mountain"></i> 800m+ (8)</button>
+          </div>
+
+          <div class="sort-row">
+            <div>
+              <i class="fa-solid fa-arrow-down-wide-short" aria-hidden="true"></i>
+              <select class="sort-select" id="sort-select" onchange="onSortChange(this.value)" aria-label="排序方式">
+                <option value="default">預設順序 (#01~#10)</option>
+                <option value="status">狀態優先 (首選→考慮→未定→淘汰)</option>
+                <option value="altitude">海拔由高到低</option>
+                <option value="amenities">設施齊全度 (熱水＋飲水機)</option>
+              </select>
+            </div>
+            <label class="hide-rejected-label">
+              <input type="checkbox" id="hide-rejected-checkbox" onchange="onHideRejectedChange(this.checked)">
+              <span>隱藏已淘汰 (<span id="count-reject">0</span>)</span>
+            </label>
+          </div>
+        </div>
+
+        <div id="camp-list"></div>
+      </div>
     </aside>
 
     <!-- Right Map Panel -->
@@ -1155,34 +1668,51 @@
         <button class="map-toggle-btn" onclick="toggleLayer()">
           <i class="fa-solid fa-layer-group" aria-hidden="true"></i> <span id="layer-btn-label">切換衛星空照圖</span>
         </button>
-        <button class="map-toggle-btn" onclick="fitAllCamps()">
-          <i class="fa-solid fa-expand" aria-hidden="true"></i> <span>總覽全部營區</span>
+        <button class="map-toggle-btn" onclick="fitCurrentView()">
+          <i class="fa-solid fa-expand" aria-hidden="true"></i> <span id="fit-btn-label">總覽行程路線</span>
+        </button>
+        <button class="map-toggle-btn" id="gps-btn" onclick="locateMe()">
+          <i class="fa-solid fa-crosshairs" aria-hidden="true"></i> <span id="gps-btn-label">定位我</span>
+        </button>
+        <button class="map-toggle-btn mobile-only" id="mobile-map-size-btn" onclick="toggleMobileMapSize()">
+          <i class="fa-solid fa-up-down" aria-hidden="true"></i> <span id="mobile-map-size-label">放大地圖</span>
         </button>
       </div>
+
+      <!-- Route Legend (Itinerary Mode) -->
+      <div class="map-day-legend" id="map-day-legend">
+        <span class="legend-item"><span class="day-dot" style="background:#1B4332;"></span> Day 1</span>
+        <span class="legend-item"><span class="day-dot" style="background:#D97706;"></span> Day 2</span>
+        <span class="legend-item"><span class="day-dot" style="background:#0369A1;"></span> Day 3</span>
+      </div>
+
       <div id="map"></div>
 
-      <!-- Floating Bottom Compare Pill -->
+      <!-- Floating Bottom Next Stop HUD (Itinerary Mode) -->
+      <div class="floating-next-hud" id="floating-next-hud"></div>
+
+      <!-- Floating Bottom Compare Pill (Camps Mode) -->
       <div class="floating-compare-bar" id="floating-compare-bar">
         <span id="floating-compare-text">已標記 0 家首選 / 考慮中</span>
         <button class="floating-compare-btn" onclick="openCompareModal('shortlist')">並排比較 →</button>
       </div>
 
-      <!-- Floating Detail & Notes Drawer -->
-      <div id="detail-drawer" role="dialog" aria-label="營區詳情與評估筆記">
+      <!-- Floating Detail Drawer (Shared) -->
+      <div id="detail-drawer" role="dialog" aria-label="詳細資訊與導航">
         <div class="drawer-header">
           <div class="drawer-header-top">
             <div>
-              <div class="drawer-title" id="drawer-title">營區名稱</div>
-              <div class="drawer-meta" id="drawer-meta">區域・海拔・評分</div>
+              <div class="drawer-title" id="drawer-title">標題</div>
+              <div class="drawer-meta" id="drawer-meta">摘要</div>
             </div>
             <button class="drawer-close" onclick="closeDetailDrawer()" title="關閉詳情 (Esc)" aria-label="關閉詳情">&times;</button>
           </div>
           <div class="drawer-nav-bar">
-            <button type="button" class="drawer-nav-btn" onclick="navigateDrawer(-1)" aria-label="上一家營區">
-              <i class="fa-solid fa-chevron-left" aria-hidden="true"></i> 上一家
+            <button type="button" class="drawer-nav-btn" id="drawer-prev-btn" onclick="navigateDrawer(-1)">
+              <i class="fa-solid fa-chevron-left" aria-hidden="true"></i> <span id="drawer-prev-label">上一站</span>
             </button>
-            <button type="button" class="drawer-nav-btn" onclick="navigateDrawer(1)" aria-label="下一家營區">
-              下一家 <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+            <button type="button" class="drawer-nav-btn" id="drawer-next-btn" onclick="navigateDrawer(1)">
+              <span id="drawer-next-label">下一站</span> <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
             </button>
           </div>
         </div>
@@ -1199,17 +1729,17 @@
   <div class="modal-overlay" id="compare-modal" onclick="if(event.target === this) closeCompareModal()">
     <div class="compare-modal-content" role="dialog" aria-label="露營區決選並排比較表">
       <div class="modal-title">
-        <span><i class="fa-solid fa-table-columns"></i> 露營區決選並排比較表</span>
+        <span><i class="fa-solid fa-table-columns"></i> 原 10 大露營區決選比較表（已選定 #02 南庄・慢生活）</span>
         <button onclick="closeCompareModal()" style="border:none; background:none; font-size:1.3rem; cursor:pointer; color:var(--text-muted);" aria-label="關閉比較表">&times;</button>
       </div>
       <div class="compare-toolbar">
         <div class="compare-tabs">
           <button class="compare-tab active" id="cmp-tab-all" onclick="renderCompareTable('all')">全部營地 (10)</button>
-          <button class="compare-tab" id="cmp-tab-shortlist" onclick="renderCompareTable('shortlist')">只看首選 & 考慮中</button>
+          <button class="compare-tab" id="cmp-tab-shortlist" onclick="renderCompareTable('shortlist')">只看首選 &amp; 考慮中</button>
           <button class="compare-tab" id="cmp-tab-active" onclick="renderCompareTable('active')">排除已淘汰</button>
         </div>
         <div style="font-size: 0.73rem; color: var(--text-muted);">
-          可直接在表格中切換評估狀態，點擊營區名稱可跳轉至地圖與詳情
+          點擊營區名稱可跳轉至地圖與詳情
         </div>
       </div>
       <div class="compare-table-wrap">
@@ -1234,13 +1764,13 @@
 
   <!-- Cross Device Sync Modal -->
   <div class="modal-overlay" id="sync-modal" onclick="if(event.target === this) closeSyncModal()">
-    <div class="modal-content" style="max-width: 420px; text-align: center;" role="dialog" aria-label="跨裝置同步">
+    <div class="modal-content" style="max-width: 430px; text-align: center;" role="dialog" aria-label="跨裝置同步">
       <div class="modal-title">
         <span><i class="fa-solid fa-qrcode"></i> 跨裝置無縫同步</span>
         <button onclick="closeSyncModal()" style="border:none; background:none; font-size:1.2rem; cursor:pointer; color:var(--text-muted);" aria-label="關閉">&times;</button>
       </div>
       <div class="modal-desc" style="text-align: left;">
-        用手機相機掃描下方 QR Code，或複製專屬連結傳到 LINE 打開，即可自動載入您目前的評估心得與首選狀態：
+        用手機相機掃描下方 QR Code，或複製專屬連結傳到 LINE 打開，即可同步您目前的<strong>行程打卡進度、各站備忘、行前裝備勾選與營地筆記</strong>：
       </div>
       <div id="qrcode-container" style="display: inline-flex; justify-content: center; align-items: center; background: #fff; padding: 14px; border: 2px dashed var(--sand-border); border-radius: 12px; margin-bottom: 14px; min-width: 180px; min-height: 180px;"></div>
       <div style="margin-bottom: 14px;">
@@ -1255,18 +1785,18 @@
 
   <!-- Backup & Restore Modal -->
   <div class="modal-overlay" id="backup-modal" onclick="if(event.target === this) toggleBackupModal()">
-    <div class="modal-content" role="dialog" aria-label="筆記備份與還原">
+    <div class="modal-content" role="dialog" aria-label="資料備份與還原">
       <div class="modal-title">
-        <span><i class="fa-solid fa-floppy-disk"></i> 筆記資料備份與還原</span>
+        <span><i class="fa-solid fa-floppy-disk"></i> 行程進度與筆記 JSON 備份</span>
         <button onclick="toggleBackupModal()" style="border:none; background:none; font-size:1.2rem; cursor:pointer; color:var(--text-muted);" aria-label="關閉">&times;</button>
       </div>
       <div class="modal-desc">
-        您的評估心得皆自動儲存於瀏覽器本機中。您可在此複製 JSON 備份或貼上還原：
+        您的行程打卡、各站備忘、行前裝備勾選與營地評估皆自動儲存於瀏覽器。可在此複製 JSON 備份或貼上還原：
       </div>
       <textarea class="modal-textarea" id="backup-json-textarea" aria-label="JSON 備份內容"></textarea>
       <div class="modal-btns">
         <button class="modal-btn modal-btn-cancel" onclick="toggleBackupModal()">關閉</button>
-        <button class="modal-btn modal-btn-primary" onclick="restoreFromModalJson()">匯入還原筆記</button>
+        <button class="modal-btn modal-btn-primary" onclick="restoreFromModalJson()">匯入還原</button>
       </div>
     </div>
   </div>
@@ -1274,21 +1804,553 @@
   <!-- Leaflet JS -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script>
-    const camps = [{"id": 1, "name": "尖石・怡然自德露營區", "lat": 24.668466, "lng": 121.17331, "region": "新竹縣尖石鄉", "altitude": "1,050m", "corridor": "新竹尖石五峰線", "single_zone_type": "梯田獨立小包區 (專屬獨立分層，隱私度極高)", "view_quality": "高海拔開闊視野，坐擁新竹夜景與翻騰山嵐雲海", "bathroom": "⭐️⭐️⭐️⭐️⭐️ 營主每日定時清潔消毒，衛浴空間明亮潔淨無異味", "setup_mode": "專人代搭帳＋乳膠床墊 (星火充氣帳/噴火龍帳代搭服務)", "water_dispenser": true, "sink_hot_water": true, "hot_water_note": "🔥 各分區皆配置專屬獨立溫熱水水槽，冬日洗碗洗菜不凍手", "rating": "4.8", "special_notes": "★ 梯田分層隱密獨立，專人代搭收省時省力；12/11週五正常營業。", "attractions": "內灣老街、青蛙石天空步道、宇老觀景台、錦屏美人湯", "booking_url": "https://www.easycamp.com.tw/Store_2499.html", "price_range": "約 NT$ 2,500 ~ 3,600 (含代搭免搭服務)"}, {"id": 2, "name": "南庄・慢生活露營區", "lat": 24.616477, "lng": 121.018915, "region": "苗栗縣南庄鄉", "altitude": "300m", "corridor": "苗栗南庄鹿場線", "single_zone_type": "D區獨立大雨棚雙人專屬營位 (全區最獨立私密空間)", "view_quality": "清澈野溪流淌環抱、天然森林環繞，遠離塵囂綠意盎然", "bathroom": "⭐️⭐️⭐️⭐️ 衛浴明亮乾淨，熱水穩定充足", "setup_mode": "現場已搭設好頂級 Coody 8.0 科技棉充氣雙人帳，免搭收超輕鬆", "water_dispenser": true, "sink_hot_water": false, "hot_water_note": "衛浴區設有專用溫水龍頭可盛裝取用", "rating": "4.7", "special_notes": "★ D區獨立大雨棚專用，Coody 科技棉充氣帳免搭收超省心；12/11週五正常營業。", "attractions": "南庄老街桂花巷、康濟吊橋、蓬萊溪自然生態園區、向天湖", "booking_url": "https://slowlifecamp2016.com/", "price_range": "約 NT$ 2,800 ~ 3,800 (免裝備充氣帳方案)"}, {"id": 3, "name": "五峰・鹿林道露營樂園", "lat": 24.56069, "lng": 121.10186, "region": "新竹縣五峰鄉", "altitude": "800m", "corridor": "新竹尖石五峰線", "single_zone_type": "杉木森林系獨立少帳木棧板位 (森林包圍獨享清幽)", "view_quality": "高聳柳杉人造林沉浸體驗，清晨霧氣飄渺宛若精靈國度", "bathroom": "⭐️⭐️⭐️⭐️⭐️ 營主隨時巡視維持五星級潔淨水準，浴室乾爽無水漬", "setup_mode": "全套露營設備出租＋專人代搭收服務，完全不沾手", "water_dispenser": true, "sink_hot_water": false, "hot_water_note": "衛浴室內洗臉台配有溫熱水", "rating": "4.8", "special_notes": "★ 森林芬多精包覆，少帳木棧板極度幽靜；12/11週五正常營業。", "attractions": "清泉溫泉、張學良故居、三毛夢屋、霞喀羅古道", "booking_url": "https://www.lulin.com.tw/", "price_range": "約 NT$ 2,500 ~ 3,500 (全套出租代搭)"}, {"id": 4, "name": "南庄・喝納灣人文咖啡露營區 (Hnwan)", "lat": 24.5367, "lng": 121.0361, "region": "苗栗縣南庄鄉", "altitude": "1,000m", "corridor": "苗栗南庄鹿場線", "single_zone_type": "真・一帳包區森林神仙秘境 (森林1~3區/D區獨立位)", "view_quality": "加里山鹿場深谷山嵐，原始松針林靜謐幽美，天然芬多精充盈", "bathroom": "⭐️⭐️⭐️⭐️ 原木乾淨衛浴，24小時充足熱水、乾淨整潔無異味", "setup_mode": "營區備有帳篷充氣床墊出租，可提前預約營主代搭收", "water_dispenser": true, "sink_hot_water": false, "hot_water_note": "24小時供應熱水；洗臉台有溫水龍頭", "rating": "4.8", "special_notes": "★ 真正的森林一帳包區神仙位，帳棚可租借代搭；12/11週五正常營業。", "attractions": "加里山登山步道、鹿場部落、神仙谷瀑布、向天湖", "booking_url": "https://m.icamping.app/store/hnw713", "price_range": "約 NT$ 1,300 ~ 2,800"}, {"id": 5, "name": "尖石・六號花園露營區 (花現營地)", "lat": 24.7186, "lng": 121.2542, "region": "新竹縣尖石鄉", "altitude": "800m", "corridor": "新竹尖石五峰線", "single_zone_type": "VIP獨立1帳包區 / O1~O3單帳景觀位 (居高臨下視野極佳)", "view_quality": "群山環繞開闊山谷雲海、原始山林綠意，山嵐繚繞美不勝收", "bathroom": "⭐️⭐️⭐️⭐️⭐️ 露營界精品衛浴，採乾濕分離設計、磁磚貼面極致乾淨", "setup_mode": "森林免搭帳輕裝小木屋／可租借裝備代搭", "water_dispenser": false, "sink_hot_water": true, "hot_water_note": "🔥 洗手台冬天專門供應溫熱水龍頭洗碗！", "rating": "4.8", "special_notes": "★ 營位動態：目前 O1~O3 尚有位！居高臨下風景視野極好。<br>⚠️ 注意事項：無獨立洗手台（共用水槽），但洗手台有熱水洗碗；營區無飲水機，請務必自備足量飲用水。", "attractions": "園區絕美玻璃屋景觀咖啡館、內灣老街、北得拉曼巨木群", "booking_url": "https://garden6th.pixnet.net/blog", "price_range": "約 NT$ 1,200 ~ 3,500"}, {"id": 6, "name": "復興・拉拉山木村的家露營區", "lat": 24.688407, "lng": 121.4091326, "region": "桃園市復興區", "altitude": "1,400m", "corridor": "桃園復興拉拉山線 (露營樂社恐獨露精選)", "single_zone_type": "木屋前景觀區 (棧板 6.5Mx4.5M) / B1 (草皮碎石 5Mx8M) / B2 (木棧板 3.8Mx5M)", "view_quality": "1,400m 超高海拔無遮蔽大景！坐擁拉拉山群山雲海、日落晚霞、無光害百萬星空銀河", "bathroom": "⭐️⭐️⭐️⭐️⭐️ 分區衛浴，24小時熱水穩定，附吹風機與衛生紙，露友評為小而美超乾淨", "setup_mode": "自備帳篷 / 現場裝備出租 / 可車露，營主熱心親切", "water_dispenser": true, "sink_hot_water": false, "hot_water_note": "24小時熱水供應；提供【冰溫熱飲水機】、冷藏冷凍、脫水機、洗衣機、電動車充電樁！", "rating": "4.4 (75則好評)", "special_notes": "★ <strong>營友實測筆記：</strong>B1區蠻大的（空間寬敞好搭），B2木棧板較小但上面有樹遮蔭。<br>🎥 推薦參考影片：<a href='https://youtu.be/zakIQvSODB8?si=lFvAfMDHLZLmOmqa' target='_blank'>開箱影片1</a> 及 <a href='https://youtu.be/T3mbiY3Qtu8?si=Loja-BFD71eykLso' target='_blank'>開箱影片2 (7:07特別清楚)</a>。<br>★ 12/11週五正常營業（支援夜衝半價）。", "attractions": "拉拉山巨木群神木步道、巴陵古道、上巴陵觀景台、北橫公路景點", "booking_url": "https://www.easycamp.com.tw/store/camp_stock/674", "price_range": "約 NT$ 1,100 ~ 1,300"}, {"id": 7, "name": "復興・拉拉山夢想家園露營區", "lat": 24.685639, "lng": 121.39725, "region": "桃園市復興區", "altitude": "1,250m", "corridor": "桃園復興拉拉山線 (露營樂社恐獨露精選)", "single_zone_type": "仁愛區 (雨棚棧板 3.5Mx7M，獨立1帳包區首選) / 高架區 (雨棚棧板 4Mx6M)", "view_quality": "1,250m 中高海拔群山環抱，帳前飽覽壯麗雲海與迷人夜景，附活動透明帆布防風擋雨不遮景", "bathroom": "⭐️⭐️⭐️⭐️⭐️ 男女衛浴分開，乾淨明亮，提供沐浴乳、洗髮精、吹風機、幼兒澡盆與24小時熱水", "setup_mode": "挑高雨棚營位（自搭或免裝備輕露營），每帳附照明、插座及一桌四椅", "water_dispenser": true, "sink_hot_water": false, "hot_water_note": "24小時熱水；仁愛區附專屬獨立水槽與電箱；全區備有【冰溫熱飲水機】、冷藏冷凍、洗衣機脫水機！", "rating": "4.7 (36則好評)", "special_notes": "★ <strong>營位特色筆記：</strong>全區皆為鐵架雨棚，人工感相對比較重；【仁愛區】為純1帳包區獨立位，車停帳邊，步行5-10分鐘即達巴陵商圈與小七！12/11週五正常營業（夜衝700元）。", "attractions": "拉拉山巨木群、巴陵鐵塔夜景（步行10分）、巴陵古道生態館、嘎拉賀溫泉", "booking_url": "https://www.easycamp.com.tw/store/camp_stock/661", "price_range": "約 NT$ 1,400 ~ 1,500 (雨棚營位含桌椅)"}, {"id": 8, "name": "五峰・輪園秘境露營區", "lat": 24.6581, "lng": 121.1612, "region": "新竹縣五峰鄉", "altitude": "1,000m", "corridor": "新竹五峰天湖線 (露營樂社恐獨露精選)", "single_zone_type": "星空B區 (草皮 7.5Mx7.5Mx8M，前名為草皮B區) / 杉林A區 / 杉林D區", "view_quality": "天湖部落高海拔山稜制高點！視野開闊無遮蔽，秋冬壯麗雲海、日落晚霞與滿天星斗璀璨夜景", "bathroom": "⭐️⭐️⭐️⭐️⭐️ 集中衛浴配置乾濕分離衛浴且【配備免治馬桶】！單獨浴室極乾淨，熱水電力24小時穩定", "setup_mode": "自搭草皮碎石營位 / 星空B區車停專區近帳邊 / 亦有杉林輕露營", "water_dispenser": true, "sink_hot_water": false, "hot_water_note": "24小時熱水供應；提供【RO逆滲透飲用水】、冷凍、冷藏、吹風機、免治馬桶！", "rating": "4.7 (71則好評)", "special_notes": "★ <strong>營位與設施筆記：</strong>衛浴採乾濕分離設計，提供 RO 水！共有 3 個一帳包區的選擇（推薦【星空B區】，前名為草皮B區，空間大視野極佳）。<br>📖 推薦參考開箱：<a href='https://katrina1207.pixnet.net/blog/posts/16141958921' target='_blank'>泰泰小姐部落格開箱文</a>。<br>★ 12/11週五正常營業。", "attractions": "天湖部落、梅后蔓瀑布步道、花園國小、內灣老街風景區", "booking_url": "https://www.easycamp.com.tw/Store_2496.html", "price_range": "約 NT$ 1,500"}, {"id": 9, "name": "復興・嘎色鬧蜻蜓露營區 (原 #11)", "lat": 24.7892, "lng": 121.3148, "region": "桃園市復興區", "altitude": "800m", "corridor": "桃園復興奎輝羅馬公路線", "single_zone_type": "蜻蜓D區-1帳包區 (專屬獨立草皮，整層一帳專用)", "view_quality": "座落復興奎輝部落高處，開闊俯瞰大漢溪谷山嵐，清晨雲霧繚繞", "bathroom": "⭐️⭐️⭐️⭐️⭐️ 營主夫婦親力親為維持潔淨，公廁衛浴整潔衛生、24小時熱水充足穩定", "setup_mode": "自搭草皮營位 / 裝備好卸、車停專屬位", "water_dispenser": true, "sink_hot_water": false, "hot_water_note": "24小時免費熱水供應；蜻蜓D區設有專屬水槽及插座；備有【飲水機】與公用冷藏冰箱", "rating": "4.5 (275則好評)", "special_notes": "★ <strong>營位實況筆記：</strong>【蜻蜓D區】目前還有空位，為真・1帳包區且有飲水機！<br>⚠️ 需注意：營位位於營本部旁邊跟車道旁的小空地，人車經過可能會比較吵，但優點是緊鄰冰箱、飲水機與廁所，生活機能極方便。<br>🎥 營位實況可參考影片：<a href='https://youtu.be/5gzIAi2SG5g?si=n_4yAwt_9ZkMSPoG' target='_blank'>嘎色鬧營位巡禮影片</a>。<br>★ 12/11週五正常營業（夜衝半價）。", "attractions": "嘎色鬧獵人學校、奎輝部落、羅馬公路景觀點、石門水庫阿姆坪", "booking_url": "https://m.icamping.app/store/qtgsn148", "price_range": "約 NT$ 1,000 ~ 1,200"}, {"id": 10, "name": "五峰・九公里森林露營區 (全新新增)", "lat": 24.6275, "lng": 121.1292, "region": "新竹縣五峰鄉", "altitude": "750~800m", "corridor": "新竹五峰羅山道路線", "single_zone_type": "C區 (木棧板，附熱水洗手台) / B區 (廁所旁隱密草地) / A區 (營主小屋屋頂上)", "view_quality": "被高聳柳杉森林與雲霧群山環抱，C區視野開闊，A區位於營主小屋頂樓景觀最棒、居高臨下俯瞰山谷景緻", "bathroom": "⭐️⭐️⭐️⭐️⭐️ 2024~2025新開幕飯店式頂級衛浴！乾濕分離、磁磚明亮極致潔淨，24H恆溫大水量熱水", "setup_mode": "自搭棧板/草地營位 / 亦有全新頂級露營車與小木屋室內房型", "water_dispenser": true, "sink_hot_water": true, "hot_water_note": "🔥 C區配置專屬獨立【溫熱水洗手台】，冬日洗碗洗菜超溫暖！全區備有【飲水機】與冷藏冷凍冰箱", "rating": "4.9 (121則Google超高好評)", "special_notes": "★ <strong>營位與訂位重點筆記：</strong><br>1. <strong>C區</strong>：木棧板營位，視野開闊且【洗手台有熱水】！超人氣1帳包區首選。<br>2. <strong>B區</strong>：位於廁所旁隱密草地，不被打擾。<br>3. <strong>A區</strong>：位於營主小屋屋頂上，地勢最高、視野景觀最開闊無遮蔽！<br>📲 <strong>訂位方式：需加入官方 LINE 預訂（目前待詢問確認 12/11~12/12 是否有空位）</strong>。", "attractions": "羅山林道杉林步道、油羅山登山步道、五峰和平部落、清泉風景區", "booking_url": "https://www.facebook.com/profile.php?id=61561093324066", "price_range": "約 NT$ 1,200 ~ 1,500 (Line 洽詢)"}];
-    const STORAGE_KEY = 'camping_user_reviews_v1';
+    // =========================================================================
+    // EMBEDDED DATA (Self-contained for GitHub Pages, Google Drive & Offline)
+    // =========================================================================
+    const itineraryData = {
+      tripTitle: "2026/12/11~12/13 南庄・慢生活露營區 慶生慢活行程",
+      dates: "2026/12/11 (五) – 12/13 (日)",
+      selectedCampId: 2,
+      overview: "12/11（五）剛好是妞妞的生日，以「不趕行程、儀式感滿滿」為核心，串聯 Day 1 頭份採買兼取生日蛋糕 → Day 2 南庄老街步道與山林咖啡 → Day 3 台 3 線湖景老街北返，從三重走國道 1 號南下約 1 小時 45 分鐘（107 公里），節奏輕鬆又不走回頭路。",
+      days: [
+        {
+          day: 1,
+          dateLabel: "12/11 週五",
+          shortLabel: "Day 1 (12/11)",
+          theme: "輕鬆出發、頭份採買與山林慶生夜",
+          color: "#1B4332",
+          summary: "10:00 從三重出發避開早高峰，頭份一站式採買＋取預訂 4 吋減糖生日蛋糕，14:00 入營享受免搭帳慶生電影夜。"
+        },
+        {
+          day: 2,
+          dateLabel: "12/12 週六",
+          shortLabel: "Day 2 (12/12)",
+          theme: "南庄老街漫遊、步道森呼吸與景觀咖啡",
+          color: "#D97706",
+          summary: "早晨營區自然醒手沖黑咖啡配早餐，11:00 下山逛南庄桂花巷吃客家美食，午後走蓬萊溪護魚步道、彈性順遊神仙谷與山行玫瑰喝咖啡。"
+        },
+        {
+          day: 3,
+          dateLabel: "12/13 週日",
+          shortLabel: "Day 3 (12/13)",
+          theme: "悠閒拔營、台 3 線湖景與北埔老街回程",
+          color: "#0369A1",
+          summary: "11:00 前完成拔營，走台 3 線北上漫步峨眉湖至真段步道、北埔老街吃客家菜與買 12 月當季柿餅，約 15:00 接國道 3 號北返避塞車。"
+        }
+      ],
+      stops: [
+        {
+          id: "d1-1",
+          day: 1,
+          order: 1,
+          time: "10:00 出發",
+          name: "中山藝術公園（三重出發）",
+          shortName: "三重・中山藝術公園",
+          category: "出發起點・公園",
+          icon: "fa-car-side",
+          rating: "4.1",
+          hours: "24 小時開放",
+          stayDuration: "準時出發",
+          address: "新北市三重區重新路三段49巷7號（捷運菜寮站3號出口旁）",
+          lat: 25.060815,
+          lng: 121.492101,
+          navQuery: "中山藝術公園 新北市三重區",
+          legFromPrev: "旅程起點 ・ 走國道 1 號南下頭份交流道",
+          driveToNext: "約 1.5 小時（國道 1 號南下）",
+          keyTip: "10:00 出發避開平日早高峰；下頭份交流道可先在市區彈性吃午餐",
+          summary: "建議早上 10:00 從三重中山藝術公園出發，避開平日早高峰車潮，順著國道 1 號南下直奔苗栗頭份交流道（全趟直達營區約 1 小時 45 分鐘、107 公里）。",
+          bullets: [
+            "行車提醒：週五上午國道 1 號桃園至新竹路段車流可能稍多，預留約 1.5 小時抵達頭份最為從容。",
+            "午餐彈性：下頭份交流道後可先在市區簡單吃頓午餐，再進行露營採買。"
+          ]
+        },
+        {
+          id: "d1-2",
+          day: 1,
+          order: 2,
+          time: "約 12:00",
+          name: "大全聯頭份店（原大潤發頭份店）",
+          shortName: "大全聯頭份店",
+          category: "採買補給・量販店",
+          icon: "fa-cart-shopping",
+          badge: "🛒 必買卡式瓦斯罐",
+          rating: "4.1",
+          hours: "07:30 – 23:00",
+          stayDuration: "約 45–60 分鐘",
+          address: "苗栗縣頭份市自強路230號",
+          lat: 24.686633,
+          lng: 120.904192,
+          navQuery: "大全聯頭份店 苗栗縣頭份市自強路230號",
+          legFromPrev: "從三重走國道 1 號南下 ・ 約 1.5 小時",
+          driveToNext: "約 5 分鐘車程至日月甜",
+          keyTip: "必買兩晚食材（推薦暖胃火鍋/牛排）、早餐、冰塊＆卡式瓦斯罐（需自備！）",
+          summary: "位於頭份交流道附近、停車方便，是進南庄山區前最齊全的一站式補給點。",
+          bullets: [
+            "採買重點：兩晚晚餐食材（12 月晚上偏冷，非常推薦煮暖胃火鍋或簡單煎牛排）、兩天早餐食材、飲品、冰塊，以及卡式瓦斯罐（營區附卡式爐，但瓦斯罐需自備）。",
+            "保鮮建議：車上可備妥保冷袋或小冰桶，讓生鮮與等一下要取的蛋糕一路保冷進營區。"
+          ]
+        },
+        {
+          id: "d1-3",
+          day: 1,
+          order: 3,
+          time: "13:00 取蛋糕",
+          name: "日月甜（減糖手作甜點）",
+          shortName: "日月甜（取生日蛋糕）",
+          category: "生日蛋糕・甜品店",
+          icon: "fa-cake-candles",
+          badge: "⚠️ 需提前4天 LINE 預訂",
+          rating: "4.6",
+          hours: "12:00 – 18:30（取餐 13:00–18:00）",
+          stayDuration: "約 15 分鐘",
+          address: "苗栗縣頭份市中興路436巷22號（蟠桃國小後門附近）",
+          phone: "037-695125",
+          website: "https://twinsdessert.framer.website/",
+          lat: 24.692586,
+          lng: 120.904922,
+          navQuery: "日月甜 苗栗縣頭份市中興路436巷22號",
+          legFromPrev: "從大全聯頭份店出發 ・ 約 5 分鐘",
+          driveToNext: "沿台 3 線→124 縣道約 35–40 分鐘上山",
+          keyTip: "🎂 取預訂好的 4 吋減糖手作戚風生日蛋糕，取餐後立刻放進保冷袋！",
+          summary: "13:00 順路到頭份的「日月甜」取預訂好的生日蛋糕，為晚上的露營慶生增添質感。",
+          bullets: [
+            "推薦亮點：主打減糖手作戚風蛋糕，提供適合兩個人剛好吃完的 4 吋整模蛋糕，口感清爽不膩，配咖啡或熱茶都很搭。",
+            "預訂提醒：整模蛋糕需至少提前 4 天透過店家官方 LINE 預訂，取餐時段為 13:00–18:00，時間剛好完美銜接採買後上山。"
+          ]
+        },
+        {
+          id: "d1-4",
+          day: 1,
+          order: 4,
+          time: "約 14:00 入營",
+          name: "南庄・慢生活露營區（D 區輕露營）",
+          shortName: "南庄・慢生活露營區",
+          category: "🎂 慶生主場・露營區",
+          icon: "fa-campground",
+          badge: "✅ 已選定 #02・慶生電影夜",
+          isCamp: true,
+          rating: "4.6",
+          hours: "D 區 13:00 後入營｜門禁 22:00–07:00",
+          stayDuration: "入住放空＋慶生之夜",
+          address: "苗栗縣南庄鄉田美村4鄰72-6號",
+          phone: "0922-169-700",
+          lineId: "@a168168",
+          website: "https://www.slowlifecamp2016.com/",
+          lat: 24.616477,
+          lng: 121.018915,
+          navQuery: "南庄慢生活露營區 苗栗縣南庄鄉田美村4鄰72-6號",
+          legFromPrev: "從日月甜沿台 3 線→124 縣道進南庄 ・ 約 35–40 分鐘",
+          driveToNext: "Day 1 山林慶生夜！隔天早晨自然醒後 11:00 下山",
+          keyTip: "🎬 免搭帳雨棚獨立空間！晚上點蠟燭切蛋糕＋投影幕看電影",
+          summary: "約 14:00 抵達（D 區 13:00 後即可入營），放好行李就能在雨棚獨立空間裡放空、享受兩人世界與妞妞生日慶生夜。",
+          bullets: [
+            "D 區輕露營雙人帳設施：雨棚區免搭帳，帳內附雙人寢具、風扇、夜燈與延長動力線；帳外有獨立炊事區、桌椅、卡式爐、鍋具餐具組、水槽、燈具與投影幕。",
+            "慶生電影夜：可自備小型投影機（或向營本部租借），晚上吃飽喝足後點上蠟燭切蛋糕，在山林裡配著投影幕看場電影，儀式感滿分。",
+            "營區規範：入內需脫鞋、帳篷內禁止飲食（用餐小酌請在炊事區）、門禁時間 22:00–07:00 禁止車輛進出，且禁止使用高耗電電器。",
+            "上山最後指引：過中港溪大橋後左轉約 150 公尺，於公車站牌見慢生活指標右轉上山約 5 分鐘抵達（山路較窄請留意會車）。"
+          ]
+        },
+        {
+          id: "d2-1",
+          day: 2,
+          order: 5,
+          time: "11:00 – 13:00",
+          name: "南庄老街桂花巷",
+          shortName: "南庄老街桂花巷",
+          category: "午餐漫遊・老街景點",
+          icon: "fa-utensils",
+          rating: "4.1",
+          hours: "10:00 – 17:30",
+          stayDuration: "約 1.5 – 2 小時",
+          address: "苗栗縣南庄鄉東村文化路15號",
+          lat: 24.599380,
+          lng: 120.999010,
+          navQuery: "南庄老街桂花巷",
+          legFromPrev: "早晨營區自然醒手沖黑咖啡後下山 ・ 約 10 分鐘",
+          driveToNext: "鄰近南庄福利中心（約 2 分鐘）",
+          keyTip: "🍜 必吃：客家手工粄條、桂花冰鎮湯圓、客家菜包、桂花蛋捲＋百年郵局",
+          summary: "早晨睡到自然醒，在山裡手沖一杯熱黑咖啡配簡單早餐，約 11:00 輕鬆開車下山逛南庄老街桂花巷吃午餐。",
+          bullets: [
+            "必吃推薦：客家手工粄條、桂花冰鎮湯圓、客家菜包與桂花蛋捲。",
+            "停留時間：建議安排約 1.5 至 2 小時，吃飽逛逛百年郵局與老街巷弄後再往山區步道移動。"
+          ]
+        },
+        {
+          id: "d2-2",
+          day: 2,
+          order: 6,
+          time: "11:45 前 / 15:00+",
+          name: "南庄福利中心（彈性補貨）",
+          shortName: "南庄福利中心",
+          category: "彈性補貨・便利店",
+          icon: "fa-store",
+          badge: "⚠️ 週六 12:00–15:00 午休",
+          optional: true,
+          rating: "5.0",
+          hours: "週六 07:00–12:00、15:00–20:00",
+          stayDuration: "約 10–15 分鐘（按需）",
+          address: "苗栗縣南庄鄉市區（鄰近南庄老街）",
+          lat: 24.600250,
+          lng: 120.998400,
+          navQuery: "南庄福利中心 苗栗縣南庄鄉",
+          legFromPrev: "南庄老街旁順路停靠 ・ 約 2 分鐘",
+          driveToNext: "沿 124 縣道約 15 分鐘至蓬萊溪護魚步道",
+          keyTip: "⏰ 注意中午 12:00–15:00 午休！若無漏買物品可直接略過前往步道",
+          summary: "如果第一天有漏買調味料、零食或第二晚想臨時加菜，逛完老街可以順路到南庄福利中心補貨。",
+          bullets: [
+            "營業時間提醒：週六中午有午休（營業時段為 07:00–12:00、15:00–20:00），若要補貨記得留意時間。",
+            "行程彈性：若食材與日用品已齊全，可直接略過本站前往蓬萊溪護魚步道。"
+          ]
+        },
+        {
+          id: "d2-3",
+          day: 2,
+          order: 7,
+          time: "約 13:30",
+          name: "蓬萊溪護魚步道",
+          shortName: "蓬萊溪護魚步道",
+          category: "森呼吸・溪谷步道",
+          icon: "fa-person-hiking",
+          rating: "4.2",
+          hours: "24 小時開放（免門票）",
+          stayDuration: "來回約 40–60 分鐘",
+          address: "苗栗縣南庄鄉蓬萊村124縣道106號",
+          lat: 24.546643,
+          lng: 120.970114,
+          navQuery: "蓬萊溪護魚步道",
+          legFromPrev: "從南庄老街沿 124 縣道南下 ・ 約 15 分鐘",
+          driveToNext: "車程約 20 分鐘至神仙谷（彈性順遊）",
+          keyTip: "🐟 平緩木棧道與石階好走不累，沿途清澈溪水可見苦花魚群與林蔭",
+          summary: "下午 13:30 來到蓬萊溪護魚步道散步消化，享受清新的溪谷芬多精。",
+          bullets: [
+            "步道特色：沿著清澈溪流修築的木棧道與石階，整體平緩好走，來回約 40–60 分鐘，沿途能清楚看到水中魚群與林蔭景色，運動量適中又不累人。",
+            "保護生態：全線封溪護魚禁止戲水與捕魚，入口處設有停車場與洗手間。"
+          ]
+        },
+        {
+          id: "d2-4",
+          day: 2,
+          order: 8,
+          time: "約 14:40（彈性）",
+          name: "神仙谷（雙層瀑布峽谷）",
+          shortName: "神仙谷（彈性順遊）",
+          category: "彈性秘境・峽谷吊橋",
+          icon: "fa-water",
+          badge: "✨ 彈性順遊・步行僅5–10分",
+          optional: true,
+          rating: "4.2",
+          hours: "24 小時開放（免門票）",
+          stayDuration: "約 25–35 分鐘",
+          address: "苗栗縣南庄鄉東河村鹿場（苗21線）",
+          lat: 24.545299,
+          lng: 121.030141,
+          navQuery: "神仙谷 苗栗縣南庄鄉",
+          legFromPrev: "從蓬萊溪護魚步道開車前往 ・ 約 20 分鐘",
+          driveToNext: "約 15–20 分鐘至山行玫瑰景觀咖啡",
+          keyTip: "📸 從入口步道往下走只要 5–10 分鐘就能拍到壯觀雙層瀑布與吊橋！",
+          summary: "如果走完護魚步道還有餘裕，順道開車約 20 分鐘前往神仙谷欣賞壯觀的雙層瀑布與峽谷地形。",
+          bullets: [
+            "輕鬆好走：從入口步道走下來只要約 5–10 分鐘就能抵達觀景台與吊橋，非常適合當作輕鬆的拍照秘境。",
+            "時間掌控：若想早點去咖啡廳放空，可彈性略過本站直奔山行玫瑰。"
+          ]
+        },
+        {
+          id: "d2-5",
+          day: 2,
+          order: 9,
+          time: "15:30 – 17:00",
+          name: "山行玫瑰景觀咖啡",
+          shortName: "山行玫瑰景觀咖啡",
+          category: "午後咖啡・山谷視野",
+          icon: "fa-mug-hot",
+          badge: "☕ 建議 16:00 前入座",
+          rating: "4.5",
+          hours: "週六 10:00–18:00（約 NT$600／兩人）",
+          stayDuration: "約 1.5 小時",
+          address: "苗栗縣南庄鄉東河村橫屏背12鄰25-1號",
+          phone: "037-824938",
+          website: "https://www.rosecoffee.tw/",
+          lat: 24.581800,
+          lng: 121.023930,
+          navQuery: "山行玫瑰景觀咖啡 苗栗縣南庄鄉東河村橫屏背12鄰25-1號",
+          legFromPrev: "從神仙谷／南庄老街方向前往 ・ 約 15–20 分鐘",
+          driveToNext: "17:00 開回慢生活露營區（約 20 分鐘）",
+          keyTip: "🌹 寧靜浪漫木造山林視野！週六營業至 18:00，最後 200m 坡陡請用低速檔",
+          summary: "約 15:30 到山行玫瑰景觀咖啡坐下來喝杯咖啡、放空看山景，享受愜意的午後時光。",
+          bullets: [
+            "氛圍特色：木造山林建築搭配開闊山谷視野，整體氛圍寧靜浪漫，適合情侶聊聊天、拍拍照，待到約 17:00 再慢慢開回營區準備第二晚晚餐。",
+            "營業與路況提醒：週六營業至 18:00（最後點餐 17:00），建議最晚 16:00 前入座最悠閒；最後 200 公尺坡度較陡請切低速檔上山。"
+          ]
+        },
+        {
+          id: "d2-6",
+          day: 2,
+          order: 10,
+          time: "約 17:20 回營",
+          name: "返回 南庄・慢生活露營區（第二晚）",
+          shortName: "返回慢生活露營區",
+          category: "返回營地・山林晚餐",
+          icon: "fa-campground",
+          isCamp: true,
+          rating: "4.6",
+          hours: "門禁 22:00 前回營",
+          stayDuration: "第二晚慢活露營",
+          address: "苗栗縣南庄鄉田美村4鄰72-6號",
+          phone: "0922-169-700",
+          lineId: "@a168168",
+          website: "https://www.slowlifecamp2016.com/",
+          lat: 24.616477,
+          lng: 121.018915,
+          navQuery: "南庄慢生活露營區 苗栗縣南庄鄉田美村4鄰72-6號",
+          legFromPrev: "從山行玫瑰開回營區 ・ 約 20 分鐘",
+          driveToNext: "明早享用最後一頓營區早餐，11:00 前拔營走台 3 線北上",
+          keyTip: "🍲 準備第二晚暖胃晚餐與小酌，注意冬季山區夜間保暖",
+          summary: "傍晚回到營區準備第二晚晚餐，在獨立雨棚裡享受寧靜放鬆的山中最後一晚。",
+          bullets: [
+            "夜間提醒：12 月南庄夜間偏冷，記得穿上羽絨外套與厚襪；用餐小酌請在炊事區，帳篷內禁止飲食。",
+            "門禁提醒：22:00–07:00 禁止車輛進出並保持輕聲細語。"
+          ]
+        },
+        {
+          id: "d3-1",
+          day: 3,
+          order: 11,
+          time: "約 11:30",
+          name: "峨眉湖環湖步道（至真段環湖步道口）",
+          shortName: "峨眉湖至真段步道口",
+          category: "湖景散步・環湖步道",
+          icon: "fa-water",
+          badge: "📍 導航至「至真段步道口」",
+          rating: "4.5",
+          hours: "24 小時開放（免門票）",
+          stayDuration: "約 30–40 分鐘",
+          address: "新竹縣峨眉鄉湖光村快樂路（峨眉湖至真段環湖步道口）",
+          lat: 24.681914,
+          lng: 120.985276,
+          navQuery: "峨眉湖至真段環湖步道口",
+          legFromPrev: "11:00 前完成拔營，走台 3 線北上 ・ 約 30 分鐘",
+          driveToNext: "沿台 3 線約 15 分鐘抵達北埔老街",
+          keyTip: "🌊 直接導航至「至真段環湖步道口」停車，走到細茅埔吊橋折返約 30–40 分",
+          summary: "11:00 前完成拔營後走台 3 線北上（避開頭份交流道塞車），約 30 分鐘抵達峨眉湖畔輕散步、欣賞湖光山色與巨大彌勒佛像。",
+          bullets: [
+            "精華入口：建議直接導航至「峨眉湖至真段環湖步道口」附近停車進入，這一段是環湖視野最美、路況最完善的精華區段。",
+            "輕鬆節奏：步道平緩開闊、微風吹來很舒服，走到細茅埔吊橋拍拍照折返約 30–40 分鐘，剛好銜接北埔老街午餐。"
+          ]
+        },
+        {
+          id: "d3-2",
+          day: 3,
+          order: 12,
+          time: "12:45 – 15:00",
+          name: "北埔老街（客家午餐＆柿餅伴手禮）",
+          shortName: "北埔老街",
+          category: "客家美食・文化地標",
+          icon: "fa-landmark",
+          badge: "🍊 12月新鮮柿餅產季",
+          rating: "4.2",
+          hours: "週日 09:00 – 17:30",
+          stayDuration: "約 2 小時",
+          address: "新竹縣北埔鄉北埔街",
+          lat: 24.700682,
+          lng: 121.055678,
+          navQuery: "北埔老街 新竹縣北埔鄉",
+          legFromPrev: "從峨眉湖沿台 3 線北上 ・ 約 15 分鐘",
+          driveToNext: "約 15:00 出發，就近接國道 3 號北返三重（約 1 小時 15 分）",
+          keyTip: "🍵 必吃客家合菜、熱擂茶＋買 12 月新鮮柿餅！15:00 接國 3 北返避車潮",
+          summary: "約 12:45 來到北埔老街吃客家合菜或小吃，為這趟三天兩夜畫下飽足的句點。",
+          bullets: [
+            "季節限定：12 月正好是新竹柿餅產季，除了喝杯熱騰騰的客家擂茶、吃客家小炒與薑絲大腸，也很推薦買些新鮮柿餅當伴手禮。",
+            "北返路線：建議約 15:00 出發，就近接國道 3 號北上返回三重，能有效避開週日傍晚的北返車潮。"
+          ]
+        },
+        {
+          id: "d3-3",
+          day: 3,
+          order: 13,
+          time: "約 16:15 返抵",
+          name: "返抵三重（中山藝術公園／溫暖的家）",
+          shortName: "返抵三重・平安到家",
+          category: "旅程終點・返家",
+          icon: "fa-house",
+          rating: "4.1",
+          hours: "圓滿收官",
+          stayDuration: "回家整理戰利品",
+          address: "新北市三重區重新路三段49巷7號",
+          lat: 25.060815,
+          lng: 121.492101,
+          navQuery: "中山藝術公園 新北市三重區",
+          legFromPrev: "從北埔老街接國道 3 號北上 ・ 約 1 小時 15 分鐘",
+          driveToNext: "🎉 三天兩夜南庄慶生慢活露營圓滿結束！",
+          keyTip: "🚗 走國道 3 號北上順暢返家，祝妞妞生日快樂！",
+          summary: "15:00 從北埔老街就近接國道 3 號北返三重，有效避開週日傍晚車潮，平安返家。",
+          bullets: [
+            "行車建議：走國道 3 號北返比國道 1 號頭份竹北段更順暢，約 1 小時 15 分鐘回到三重。"
+          ]
+        }
+      ],
+      checklist: [
+        {
+          group: "行前必辦＆預約確認",
+          icon: "fa-bell",
+          items: [
+            { id: "pre-cake", text: "提前至少 4 天透過官方 LINE 預訂「日月甜」4 吋減糖戚風生日蛋糕（12/11 13:00 取餐）", urgent: true },
+            { id: "pre-heater", text: "私訊「南庄慢生活」官方 LINE（@a168168）確認冬季暖爐或焚火台租借／提供方式", urgent: true },
+            { id: "pre-projector", text: "確認慶生電影夜投影機：自備小型投影機＋轉接線，或向營本部預約租借" }
+          ]
+        },
+        {
+          group: "保暖衣物（12 月山區早晚溫差大）",
+          icon: "fa-shirt",
+          items: [
+            { id: "warm-heattech", text: "發熱衣（建議備 2 套，夜間體感溫度偏低）" },
+            { id: "warm-jacket", text: "羽絨外套／防風保暖外套" },
+            { id: "warm-socks", text: "厚襪子" },
+            { id: "warm-slippers", text: "保暖拖鞋（入帳需脫鞋，進出炊事區超方便）" }
+          ]
+        },
+        {
+          group: "烹飪與食材耗材（營區附卡式爐＆鍋具餐具）",
+          icon: "fa-fire-burner",
+          items: [
+            { id: "cook-gas", text: "卡式瓦斯罐（營區附卡式爐，但瓦斯罐需自備！）", urgent: true },
+            { id: "cook-cooler", text: "保冷袋或小冰桶（車上保冷生鮮＋生日蛋糕）" },
+            { id: "cook-food", text: "兩晚晚餐食材（暖胃火鍋／牛排）、兩天早餐食材、飲品與冰塊（可於頭份大全聯買齊）" },
+            { id: "cook-oil", text: "食用油與常用調味料" },
+            { id: "cook-wash", text: "洗碗精與菜瓜布" },
+            { id: "cook-tissue", text: "衛生紙／廚房紙巾" },
+            { id: "cook-coffee", text: "手沖咖啡用具（或濾掛咖啡包）" }
+          ]
+        },
+        {
+          group: "個人用品與慶生儀式感",
+          icon: "fa-gift",
+          items: [
+            { id: "pers-toiletries", text: "個人盥洗用品（毛巾、牙刷、保養品）" },
+            { id: "pers-powerbank", text: "行動電源與充電線" },
+            { id: "pers-projector-gear", text: "小型投影機與轉接線（若自備）" },
+            { id: "pers-candle", text: "慶生小蠟燭與打火機 🎂", urgent: true }
+          ]
+        }
+      ],
+      campSpecs: {
+        provided: [
+          "雨棚獨立雙人帳（免搭收）",
+          "帳內：雙人寢具、風扇、夜燈、延長動力線",
+          "帳外：獨立炊事區、桌椅、卡式爐、鍋具餐具組、水槽、燈具、投影幕"
+        ],
+        rules: [
+          "入營／拔營：D 區 13:00 後入營、11:00 前完成拔營",
+          "帳內規範：入帳需脫鞋、帳篷內禁止飲食（用餐小酌請在炊事區）",
+          "門禁靜音：22:00 – 07:00 禁止車輛進出並保持輕聲細語",
+          "用電安全：嚴禁使用高耗電電器（電暖器、電磁爐等）"
+        ]
+      }
+    };
 
+    const camps = [
+      {"id": 1, "name": "尖石・怡然自德露營區", "lat": 24.668466, "lng": 121.17331, "region": "新竹縣尖石鄉", "altitude": "1,050m", "corridor": "新竹尖石五峰線", "single_zone_type": "梯田獨立小包區 (專屬獨立分層，隱私度極高)", "view_quality": "高海拔開闊視野，坐擁新竹夜景與翻騰山嵐雲海", "bathroom": "⭐️⭐️⭐️⭐️⭐️ 營主每日定時清潔消毒，衛浴空間明亮潔淨無異味", "setup_mode": "專人代搭帳＋乳膠床墊 (星火充氣帳/噴火龍帳代搭服務)", "water_dispenser": true, "sink_hot_water": true, "hot_water_note": "🔥 各分區皆配置專屬獨立溫熱水水槽，冬日洗碗洗菜不凍手", "rating": "4.8", "special_notes": "★ 梯田分層隱密獨立，專人代搭收省時省力；12/11週五正常營業。", "attractions": "內灣老街、青蛙石天空步道、宇老觀景台、錦屏美人湯", "booking_url": "https://www.easycamp.com.tw/Store_2499.html", "price_range": "約 NT$ 2,500 ~ 3,600 (含代搭免搭服務)"},
+      {"id": 2, "name": "南庄・慢生活露營區", "lat": 24.616477, "lng": 121.018915, "region": "苗栗縣南庄鄉", "altitude": "300m", "corridor": "苗栗南庄鹿場線", "single_zone_type": "D區獨立大雨棚雙人專屬營位 (全區最獨立私密空間)", "view_quality": "清澈野溪流淌環抱、天然森林環繞，遠離塵囂綠意盎然", "bathroom": "⭐️⭐️⭐️⭐️ 衛浴明亮乾淨，熱水穩定充足", "setup_mode": "現場已搭設好頂級 Coody 8.0 科技棉充氣雙人帳，免搭收超輕鬆", "water_dispenser": true, "sink_hot_water": false, "hot_water_note": "衛浴區設有專用溫水龍頭可盛裝取用", "rating": "4.7", "selected": true, "special_notes": "🎉 <strong>【已選定定案・2026/12/11~12/13 慶生主場】</strong>D區雙人輕露營免搭帳，附獨立雨棚炊事區、桌椅、卡式爐、鍋具餐具與投影幕！官方 LINE：@a168168｜電話：0922-169-700。", "attractions": "南庄老街桂花巷、康濟吊橋、蓬萊溪自然生態園區、神仙谷、山行玫瑰", "booking_url": "https://slowlifecamp2016.com/", "price_range": "約 NT$ 2,800 ~ 3,800 (D區雙人輕露營免裝備)"},
+      {"id": 3, "name": "五峰・鹿林道露營樂園", "lat": 24.56069, "lng": 121.10186, "region": "新竹縣五峰鄉", "altitude": "800m", "corridor": "新竹尖石五峰線", "single_zone_type": "杉木森林系獨立少帳木棧板位 (森林包圍獨享清幽)", "view_quality": "高聳柳杉人造林沉浸體驗，清晨霧氣飄渺宛若精靈國度", "bathroom": "⭐️⭐️⭐️⭐️⭐️ 營主隨時巡視維持五星級潔淨水準，浴室乾爽無水漬", "setup_mode": "全套露營設備出租＋專人代搭收服務，完全不沾手", "water_dispenser": true, "sink_hot_water": false, "hot_water_note": "衛浴室內洗臉台配有溫熱水", "rating": "4.8", "special_notes": "★ 森林芬多精包覆，少帳木棧板極度幽靜；12/11週五正常營業。", "attractions": "清泉溫泉、張學良故居、三毛夢屋、霞喀羅古道", "booking_url": "https://www.lulin.com.tw/", "price_range": "約 NT$ 2,500 ~ 3,500 (全套出租代搭)"},
+      {"id": 4, "name": "南庄・喝納灣人文咖啡露營區 (Hnwan)", "lat": 24.5367, "lng": 121.0361, "region": "苗栗縣南庄鄉", "altitude": "1,000m", "corridor": "苗栗南庄鹿場線", "single_zone_type": "真・一帳包區森林神仙秘境 (森林1~3區/D區獨立位)", "view_quality": "加里山鹿場深谷山嵐，原始松針林靜謐幽美，天然芬多精充盈", "bathroom": "⭐️⭐️⭐️⭐️ 原木乾淨衛浴，24小時充足熱水、乾淨整潔無異味", "setup_mode": "營區備有帳篷充氣床墊出租，可提前預約營主代搭收", "water_dispenser": true, "sink_hot_water": false, "hot_water_note": "24小時供應熱水；洗臉台有溫水龍頭", "rating": "4.8", "special_notes": "★ 真正的森林一帳包區神仙位，帳棚可租借代搭；12/11週五正常營業。", "attractions": "加里山登山步道、鹿場部落、神仙谷瀑布、向天湖", "booking_url": "https://m.icamping.app/store/hnw713", "price_range": "約 NT$ 1,300 ~ 2,800"},
+      {"id": 5, "name": "尖石・六號花園露營區 (花現營地)", "lat": 24.7186, "lng": 121.2542, "region": "新竹縣尖石鄉", "altitude": "800m", "corridor": "新竹尖石五峰線", "single_zone_type": "VIP獨立1帳包區 / O1~O3單帳景觀位 (居高臨下視野極佳)", "view_quality": "群山環繞開闊山谷雲海、原始山林綠意，山嵐繚繞美不勝收", "bathroom": "⭐️⭐️⭐️⭐️⭐️ 露營界精品衛浴，採乾濕分離設計、磁磚貼面極致乾淨", "setup_mode": "森林免搭帳輕裝小木屋／可租借裝備代搭", "water_dispenser": false, "sink_hot_water": true, "hot_water_note": "🔥 洗手台冬天專門供應溫熱水龍頭洗碗！", "rating": "4.8", "special_notes": "★ 營位動態：目前 O1~O3 尚有位！居高臨下風景視野極好。<br>⚠️ 注意事項：無獨立洗手台（共用水槽），但洗手台有熱水洗碗；營區無飲水機，請務必自備足量飲用水。", "attractions": "園區絕美玻璃屋景觀咖啡館、內灣老街、北得拉曼巨木群", "booking_url": "https://garden6th.pixnet.net/blog", "price_range": "約 NT$ 1,200 ~ 3,500"},
+      {"id": 6, "name": "復興・拉拉山木村的家露營區", "lat": 24.688407, "lng": 121.4091326, "region": "桃園市復興區", "altitude": "1,400m", "corridor": "桃園復興拉拉山線 (露營樂社恐獨露精選)", "single_zone_type": "木屋前景觀區 (棧板 6.5Mx4.5M) / B1 (草皮碎石 5Mx8M) / B2 (木棧板 3.8Mx5M)", "view_quality": "1,400m 超高海拔無遮蔽大景！坐擁拉拉山群山雲海、日落晚霞、無光害百萬星空銀河", "bathroom": "⭐️⭐️⭐️⭐️⭐️ 分區衛浴，24小時熱水穩定，附吹風機與衛生紙，露友評為小而美超乾淨", "setup_mode": "自備帳篷 / 現場裝備出租 / 可車露，營主熱心親切", "water_dispenser": true, "sink_hot_water": false, "hot_water_note": "24小時熱水供應；提供【冰溫熱飲水機】、冷藏冷凍、脫水機、洗衣機、電動車充電樁！", "rating": "4.4 (75則好評)", "special_notes": "★ <strong>營友實測筆記：</strong>B1區蠻大的（空間寬敞好搭），B2木棧板較小但上面有樹遮蔭。<br>🎥 推薦參考影片：<a href='https://youtu.be/zakIQvSODB8?si=lFvAfMDHLZLmOmqa' target='_blank'>開箱影片1</a> 及 <a href='https://youtu.be/T3mbiY3Qtu8?si=Loja-BFD71eykLso' target='_blank'>開箱影片2 (7:07特別清楚)</a>。<br>★ 12/11週五正常營業（支援夜衝半價）。", "attractions": "拉拉山巨木群神木步道、巴陵古道、上巴陵觀景台、北橫公路景點", "booking_url": "https://www.easycamp.com.tw/store/camp_stock/674", "price_range": "約 NT$ 1,100 ~ 1,300"},
+      {"id": 7, "name": "復興・拉拉山夢想家園露營區", "lat": 24.685639, "lng": 121.39725, "region": "桃園市復興區", "altitude": "1,250m", "corridor": "桃園復興拉拉山線 (露營樂社恐獨露精選)", "single_zone_type": "仁愛區 (雨棚棧板 3.5Mx7M，獨立1帳包區首選) / 高架區 (雨棚棧板 4Mx6M)", "view_quality": "1,250m 中高海拔群山環抱，帳前飽覽壯麗雲海與迷人夜景，附活動透明帆布防風擋雨不遮景", "bathroom": "⭐️⭐️⭐️⭐️⭐️ 男女衛浴分開，乾淨明亮，提供沐浴乳、洗髮精、吹風機、幼兒澡盆與24小時熱水", "setup_mode": "挑高雨棚營位（自搭或免裝備輕露營），每帳附照明、插座及一桌四椅", "water_dispenser": true, "sink_hot_water": false, "hot_water_note": "24小時熱水；仁愛區附專屬獨立水槽與電箱；全區備有【冰溫熱飲水機】、冷藏冷凍、洗衣機脫水機！", "rating": "4.7 (36則好評)", "special_notes": "★ <strong>營位特色筆記：</strong>全區皆為鐵架雨棚，人工感相對比較重；【仁愛區】為純1帳包區獨立位，車停帳邊，步行5-10分鐘即達巴陵商圈與小七！12/11週五正常營業（夜衝700元）。", "attractions": "拉拉山巨木群、巴陵鐵塔夜景（步行10分）、巴陵古道生態館、嘎拉賀溫泉", "booking_url": "https://www.easycamp.com.tw/store/camp_stock/661", "price_range": "約 NT$ 1,400 ~ 1,500 (雨棚營位含桌椅)"},
+      {"id": 8, "name": "五峰・輪園秘境露營區", "lat": 24.6581, "lng": 121.1612, "region": "新竹縣五峰鄉", "altitude": "1,000m", "corridor": "新竹五峰天湖線 (露營樂社恐獨露精選)", "single_zone_type": "星空B區 (草皮 7.5Mx7.5Mx8M，前名為草皮B區) / 杉林A區 / 杉林D區", "view_quality": "天湖部落高海拔山稜制高點！視野開闊無遮蔽，秋冬壯麗雲海、日落晚霞與滿天星斗璀璨夜景", "bathroom": "⭐️⭐️⭐️⭐️⭐️ 集中衛浴配置乾濕分離衛浴且【配備免治馬桶】！單獨浴室極乾淨，熱水電力24小時穩定", "setup_mode": "自搭草皮碎石營位 / 星空B區車停專區近帳邊 / 亦有杉林輕露營", "water_dispenser": true, "sink_hot_water": false, "hot_water_note": "24小時熱水供應；提供【RO逆滲透飲用水】、冷凍、冷藏、吹風機、免治馬桶！", "rating": "4.7 (71則好評)", "special_notes": "★ <strong>營位與設施筆記：</strong>衛浴採乾濕分離設計，提供 RO 水！共有 3 個一帳包區的選擇（推薦【星空B區】，前名為草皮B區，空間大視野極佳）。<br>📖 推薦參考開箱：<a href='https://katrina1207.pixnet.net/blog/posts/16141958921' target='_blank'>泰泰小姐部落格開箱文</a>。<br>★ 12/11週五正常營業。", "attractions": "天湖部落、梅后蔓瀑布步道、花園國小、內灣老街風景區", "booking_url": "https://www.easycamp.com.tw/Store_2496.html", "price_range": "約 NT$ 1,500"},
+      {"id": 9, "name": "復興・嘎色鬧蜻蜓露營區 (原 #11)", "lat": 24.7892, "lng": 121.3148, "region": "桃園市復興區", "altitude": "800m", "corridor": "桃園復興奎輝羅馬公路線", "single_zone_type": "蜻蜓D區-1帳包區 (專屬獨立草皮，整層一帳專用)", "view_quality": "座落復興奎輝部落高處，開闊俯瞰大漢溪谷山嵐，清晨雲霧繚繞", "bathroom": "⭐️⭐️⭐️⭐️⭐️ 營主夫婦親力親為維持潔淨，公廁衛浴整潔衛生、24小時熱水充足穩定", "setup_mode": "自搭草皮營位 / 裝備好卸、車停專屬位", "water_dispenser": true, "sink_hot_water": false, "hot_water_note": "24小時免費熱水供應；蜻蜓D區設有專屬水槽及插座；備有【飲水機】與公用冷藏冰箱", "rating": "4.5 (275則好評)", "special_notes": "★ <strong>營位實況筆記：</strong>【蜻蜓D區】目前還有空位，為真・1帳包區且有飲水機！<br>⚠️ 需注意：營位位於營本部旁邊跟車道旁的小空地，人車經過可能會比較吵，但優點是緊鄰冰箱、飲水機與廁所，生活機能極方便。<br>🎥 營位實況可參考影片：<a href='https://youtu.be/5gzIAi2SG5g?si=n_4yAwt_9ZkMSPoG' target='_blank'>嘎色鬧營位巡禮影片</a>。<br>★ 12/11週五正常營業（夜衝半價）。", "attractions": "嘎色鬧獵人學校、奎輝部落、羅馬公路景觀點、石門水庫阿姆坪", "booking_url": "https://m.icamping.app/store/qtgsn148", "price_range": "約 NT$ 1,000 ~ 1,200"},
+      {"id": 10, "name": "五峰・九公里森林露營區 (全新新增)", "lat": 24.6275, "lng": 121.1292, "region": "新竹縣五峰鄉", "altitude": "750~800m", "corridor": "新竹五峰羅山道路線", "single_zone_type": "C區 (木棧板，附熱水洗手台) / B區 (廁所旁隱密草地) / A區 (營主小屋屋頂上)", "view_quality": "被高聳柳杉森林與雲霧群山環抱，C區視野開闊，A區位於營主小屋頂樓景觀最棒、居高臨下俯瞰山谷景緻", "bathroom": "⭐️⭐️⭐️⭐️⭐️ 2024~2025新開幕飯店式頂級衛浴！乾濕分離、磁磚明亮極致潔淨，24H恆溫大水量熱水", "setup_mode": "自搭棧板/草地營位 / 亦有全新頂級露營車與小木屋室內房型", "water_dispenser": true, "sink_hot_water": true, "hot_water_note": "🔥 C區配置專屬獨立【溫熱水洗手台】，冬日洗碗洗菜超溫暖！全區備有【飲水機】與冷藏冷凍冰箱", "rating": "4.9 (121則Google超高好評)", "special_notes": "★ <strong>營位與訂位重點筆記：</strong><br>1. <strong>C區</strong>：木棧板營位，視野開闊且【洗手台有熱水】！超人氣1帳包區首選。<br>2. <strong>B區</strong>：位於廁所旁隱密草地，不被打擾。<br>3. <strong>A區</strong>：位於營主小屋屋頂上，地勢最高、視野景觀最開闊無遮蔽！<br>📲 <strong>訂位方式：需加入官方 LINE 預訂（目前待詢問確認 12/11~12/12 是否有空位）</strong>。", "attractions": "羅山林道杉林步道、油羅山登山步道、五峰和平部落、清泉風景區", "booking_url": "https://www.facebook.com/profile.php?id=61561093324066", "price_range": "約 NT$ 1,200 ~ 1,500 (Line 洽詢)"}
+    ];
+
+    // =========================================================================
+    // STORAGE & STATE
+    // =========================================================================
+    const STORAGE_KEY_REVIEWS = 'camping_user_reviews_v1';
+    const STORAGE_KEY_TRIP = 'camping_trip_state_v2';
+
+    let workspaceMode = 'itinerary'; // 'itinerary' | 'checklist' | 'camps'
+    let activeDayFilter = 'all';     // 'all' | 1 | 2 | 3
+    let activeStopId = null;
     let activeCampId = null;
+    let drawerMode = null;           // 'stop' | 'camp'
+
     let currentFilter = 'all';
     let currentSort = 'default';
     let hideRejected = false;
     let searchQuery = '';
     let currentFilteredIds = camps.map(c => c.id);
     let currentCompareTab = 'all';
-    const markers = {};
+
+    let userGpsPos = null;
+    let userGpsMarker = null;
+
     const inputDebounceTimers = {};
     let searchDebounceTimer = null;
 
-    // Keyboard Shortcuts (Esc to close modals/drawer)
+    // Default state helpers
+    function getTripState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_TRIP);
+        const parsed = raw ? JSON.parse(raw) : {};
+        return {
+          visitedIds: Array.isArray(parsed.visitedIds) ? parsed.visitedIds : [],
+          pinnedNextId: parsed.pinnedNextId || null,
+          stopMemos: parsed.stopMemos && typeof parsed.stopMemos === 'object' ? parsed.stopMemos : {},
+          checkedItems: Array.isArray(parsed.checkedItems) ? parsed.checkedItems : [],
+          customItems: Array.isArray(parsed.customItems) ? parsed.customItems : []
+        };
+      } catch (e) {
+        return { visitedIds: [], pinnedNextId: null, stopMemos: {}, checkedItems: [], customItems: [] };
+      }
+    }
+
+    function saveTripState(state) {
+      try {
+        localStorage.setItem(STORAGE_KEY_TRIP, JSON.stringify(state));
+      } catch (e) {
+        console.error('Failed to save trip state', e);
+      }
+    }
+
+    function getReviews() {
+      try {
+        const data = localStorage.getItem(STORAGE_KEY_REVIEWS);
+        const parsed = data ? JSON.parse(data) : {};
+        // Pre-mark #02 南庄・慢生活 as favorite if not yet rated
+        if (!parsed[2]) {
+          parsed[2] = { status: 'favorite', notes: '已選定定案：12/11~12/13 D區雙人輕露營（妞妞慶生露營）', updatedAt: '已定案' };
+        }
+        return parsed;
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveAllReviews(reviews) {
+      try {
+        localStorage.setItem(STORAGE_KEY_REVIEWS, JSON.stringify(reviews));
+        updateFilterCounts();
+      } catch (e) {
+        console.error('Failed to save reviews', e);
+      }
+    }
+
+    function getFormattedCurrentTime() {
+      const now = new Date();
+      return `${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-text').textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => toast.classList.remove('show'), 2800);
+    }
+
+    // Keyboard Shortcuts
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         if (document.getElementById('compare-modal').classList.contains('active')) return closeCompareModal();
@@ -1298,7 +2360,6 @@
       }
     });
 
-    // Topbar Tools Dropdown
     function toggleToolsMenu(e) {
       e.stopPropagation();
       document.getElementById('tools-dropdown').classList.toggle('open');
@@ -1308,31 +2369,883 @@
     }
     document.addEventListener('click', () => closeToolsMenu());
 
-    // LocalStorage Helpers
-    function getReviews() {
-      try {
-        const data = localStorage.getItem(STORAGE_KEY);
-        return data ? JSON.parse(data) : {};
-      } catch (e) {
-        return {};
+    function toggleMobileMapSize() {
+      document.body.classList.toggle('mobile-map-expanded');
+      const expanded = document.body.classList.contains('mobile-map-expanded');
+      document.getElementById('mobile-map-size-label').textContent = expanded ? '展開行程' : '放大地圖';
+      setTimeout(() => map.invalidateSize(), 280);
+    }
+
+    // =========================================================================
+    // GOOGLE MAPS NAVIGATION URL HELPERS
+    // =========================================================================
+    function getGoogleNavUrl(stop) {
+      const dest = encodeURIComponent(stop.navQuery || `${stop.lat},${stop.lng}`);
+      return `https://www.google.com/maps/dir/?api=1&destination=${dest}&travelmode=driving`;
+    }
+
+    function getGoogleLegUrl(prevStop, stop) {
+      if (!prevStop) return getGoogleNavUrl(stop);
+      const origin = encodeURIComponent(prevStop.navQuery || `${prevStop.lat},${prevStop.lng}`);
+      const dest = encodeURIComponent(stop.navQuery || `${stop.lat},${stop.lng}`);
+      return `https://www.google.com/maps/dir/?api=1&origin=${origin}&destination=${dest}&travelmode=driving`;
+    }
+
+    function getDayMultiStopUrl(dayNum) {
+      const dayStops = itineraryData.stops.filter(s => s.day === dayNum && !(dayNum === 2 && s.id === 'd2-2'));
+      let originStop, destStop, midStops;
+      if (dayNum === 1) {
+        originStop = dayStops[0];
+        destStop = dayStops[dayStops.length - 1];
+        midStops = dayStops.slice(1, -1);
+      } else {
+        // Day 2 & Day 3 start from Slow Life Camp!
+        const campStop = itineraryData.stops.find(s => s.id === 'd1-4');
+        originStop = campStop;
+        destStop = dayStops[dayStops.length - 1];
+        midStops = dayStops.slice(0, -1);
+      }
+      const origin = encodeURIComponent(originStop.navQuery);
+      const dest = encodeURIComponent(destStop.navQuery);
+      const waypoints = midStops.map(s => encodeURIComponent(s.navQuery)).join('%7C');
+      return `https://www.google.com/maps/dir/?api=1&origin=${origin}&destination=${dest}${waypoints ? '&waypoints=' + waypoints : ''}&travelmode=driving`;
+    }
+
+    function haversineKm(lat1, lon1, lat2, lon2) {
+      const R = 6371;
+      const dLat = (lat2 - lat1) * Math.PI / 180;
+      const dLon = (lon2 - lon1) * Math.PI / 180;
+      const a = Math.sin(dLat/2)**2 + Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLon/2)**2;
+      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    // =========================================================================
+    // LEAFLET MAP SETUP & LAYER GROUPS
+    // =========================================================================
+    const googleRoadmap = L.tileLayer('https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', {
+      maxZoom: 20, attribution: '&copy; Google Maps'
+    });
+    const googleSatellite = L.tileLayer('https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}', {
+      maxZoom: 20, attribution: '&copy; Google Maps Satellite'
+    });
+    const map = L.map('map', { center: [24.63, 121.02], zoom: 11, layers: [googleRoadmap] });
+
+    const itineraryLayerGroup = L.layerGroup().addTo(map);
+    const campsLayerGroup = L.layerGroup();
+
+    const campMarkers = {};
+    const stopMarkers = {};
+    let currentLayer = 'roadmap';
+
+    function toggleLayer() {
+      const label = document.getElementById('layer-btn-label');
+      if (currentLayer === 'roadmap') {
+        map.removeLayer(googleRoadmap);
+        map.addLayer(googleSatellite);
+        currentLayer = 'satellite';
+        label.textContent = '切換標準地圖';
+      } else {
+        map.removeLayer(googleSatellite);
+        map.addLayer(googleRoadmap);
+        currentLayer = 'roadmap';
+        label.textContent = '切換衛星空照圖';
       }
     }
 
-    function saveAllReviews(reviews) {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(reviews));
+    function locateMe() {
+      if (!navigator.geolocation) {
+        showToast('您的瀏覽器不支援 GPS 定位');
+        return;
+      }
+      const btn = document.getElementById('gps-btn');
+      const lbl = document.getElementById('gps-btn-label');
+      lbl.textContent = '定位中...';
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          userGpsPos = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+          if (userGpsMarker) map.removeLayer(userGpsMarker);
+          userGpsMarker = L.marker([userGpsPos.lat, userGpsPos.lng], {
+            icon: L.divIcon({ className: '', html: '<div class="gps-pulse-dot"></div>', iconSize: [16, 16], iconAnchor: [8, 8] })
+          }).addTo(map).bindPopup('<div class="popup-container"><div class="popup-title">📍 您目前的位置</div></div>');
+          btn.classList.add('gps-active');
+          lbl.textContent = '已定位';
+          map.flyTo([userGpsPos.lat, userGpsPos.lng], 12, { duration: 0.8 });
+          renderNextStopWidgets();
+          showToast('已更新目前位置，並計算與下一站直線距離！');
+        },
+        () => {
+          lbl.textContent = '定位我';
+          showToast('無法取得定位，請確認瀏覽器已允許位置權限');
+        },
+        { enableHighAccuracy: true, timeout: 8000 }
+      );
+    }
+
+    function fitCurrentView() {
+      if (workspaceMode === 'camps') {
+        const bounds = L.latLngBounds(camps.map(c => [c.lat, c.lng]));
+        map.flyToBounds(bounds.pad(0.18), { duration: 0.9 });
+      } else {
+        fitItineraryDay(activeDayFilter);
+      }
+    }
+
+    function fitItineraryDay(dayFilter) {
+      let pts = [];
+      if (dayFilter === 'all') {
+        pts = itineraryData.stops.map(s => [s.lat, s.lng]);
+      } else {
+        const dayStops = itineraryData.stops.filter(s => s.day === dayFilter);
+        if (dayFilter === 2 || dayFilter === 3) {
+          const camp = itineraryData.stops.find(s => s.id === 'd1-4');
+          pts.push([camp.lat, camp.lng]);
+        }
+        dayStops.forEach(s => pts.push([s.lat, s.lng]));
+      }
+      if (pts.length > 0) {
+        map.flyToBounds(L.latLngBounds(pts).pad(0.22), { duration: 0.85 });
+      }
+    }
+
+    // =========================================================================
+    // WORKSPACE MODE SWITCHER
+    // =========================================================================
+    function switchWorkspaceMode(mode) {
+      workspaceMode = mode;
+      document.querySelectorAll('.mode-tab').forEach(t => t.classList.remove('active'));
+      document.getElementById(`mode-tab-${mode}`).classList.add('active');
+
+      document.querySelectorAll('.sidebar-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById(`panel-${mode}`).classList.add('active');
+
+      closeDetailDrawer();
+
+      if (mode === 'camps') {
+        map.removeLayer(itineraryLayerGroup);
+        campsLayerGroup.addTo(map);
+        document.getElementById('map-day-legend').style.display = 'none';
+        document.getElementById('floating-next-hud').classList.remove('visible');
+        document.getElementById('fit-btn-label').textContent = '總覽全部營區';
         updateFilterCounts();
-      } catch (e) {
-        console.error('Failed to save', e);
+        fitCurrentView();
+      } else {
+        map.removeLayer(campsLayerGroup);
+        itineraryLayerGroup.addTo(map);
+        document.getElementById('map-day-legend').style.display = 'flex';
+        document.getElementById('floating-compare-bar').classList.remove('visible');
+        document.getElementById('fit-btn-label').textContent = '總覽行程路線';
+        renderItineraryMap();
+        renderNextStopWidgets();
+        if (mode === 'itinerary') fitItineraryDay(activeDayFilter);
       }
     }
 
-    function getFormattedCurrentTime() {
-      const now = new Date();
-      return `${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}`;
+    // =========================================================================
+    // NEXT STOP LOGIC & WIDGETS
+    // =========================================================================
+    function getNextStop(state = getTripState()) {
+      if (state.pinnedNextId && !state.visitedIds.includes(state.pinnedNextId)) {
+        const pinned = itineraryData.stops.find(s => s.id === state.pinnedNextId);
+        if (pinned) return pinned;
+      }
+      return itineraryData.stops.find(s => !state.visitedIds.includes(s.id)) || null;
     }
 
-    function getStatusChipHtml(status) {
+    function getPrevStopOf(stop) {
+      const idx = itineraryData.stops.findIndex(s => s.id === stop.id);
+      if (idx <= 0) return null;
+      return itineraryData.stops[idx - 1];
+    }
+
+    function toggleStopVisited(stopId, advanceToNext = false) {
+      const state = getTripState();
+      const idx = state.visitedIds.indexOf(stopId);
+      const stop = itineraryData.stops.find(s => s.id === stopId);
+      if (!stop) return;
+
+      if (idx === -1) {
+        state.visitedIds.push(stopId);
+        if (state.pinnedNextId === stopId) state.pinnedNextId = null;
+        showToast(`✓ 已完成「${stop.shortName}」！`);
+      } else if (!advanceToNext) {
+        state.visitedIds.splice(idx, 1);
+        showToast(`已取消「${stop.shortName}」完成標記`);
+      }
+      saveTripState(state);
+      renderItineraryAll();
+
+      if (advanceToNext) {
+        const upcoming = getNextStop(state);
+        if (upcoming) {
+          focusStop(upcoming.id, false);
+          showToast(`下一站出發：${upcoming.shortName}！`);
+        } else {
+          showToast('🎉 恭喜！三天兩夜南庄慶生露營行程全部完成！');
+        }
+      } else if (drawerMode === 'stop' && activeStopId === stopId) {
+        openStopDetailDrawer(stop);
+      }
+    }
+
+    function setPinnedNextStop(stopId) {
+      const state = getTripState();
+      // Ensure it is not marked visited
+      state.visitedIds = state.visitedIds.filter(id => id !== stopId);
+      state.pinnedNextId = stopId;
+      saveTripState(state);
+      const stop = itineraryData.stops.find(s => s.id === stopId);
+      renderItineraryAll();
+      if (stop) {
+        focusStop(stop.id, false);
+        showToast(`已將「${stop.shortName}」設為下一站！`);
+      }
+    }
+
+    function stepNextStop(delta) {
+      const state = getTripState();
+      const current = getNextStop(state) || itineraryData.stops[0];
+      const idx = itineraryData.stops.findIndex(s => s.id === current.id);
+      const nextIdx = (idx + delta + itineraryData.stops.length) % itineraryData.stops.length;
+      const target = itineraryData.stops[nextIdx];
+      state.visitedIds = state.visitedIds.filter(id => id !== target.id);
+      state.pinnedNextId = target.id;
+      saveTripState(state);
+      renderItineraryAll();
+      focusStop(target.id, false);
+      showToast(`已切換下一站至：${target.shortName}`);
+    }
+
+    function resetTripProgress() {
+      if (!confirm('確定要重設所有行程打卡進度，從 Day 1 第 1 站重新開始嗎？')) return;
+      const state = getTripState();
+      state.visitedIds = [];
+      state.pinnedNextId = null;
+      saveTripState(state);
+      renderItineraryAll();
+      fitItineraryDay('all');
+      showToast('已重設行程進度，祝旅途愉快！');
+    }
+
+    function jumpToNextStop() {
+      if (workspaceMode !== 'itinerary') {
+        switchWorkspaceMode('itinerary');
+      }
+      const next = getNextStop();
+      if (next) {
+        if (activeDayFilter !== 'all' && activeDayFilter !== next.day) {
+          filterItineraryDay('all');
+        }
+        focusStop(next.id, true);
+      } else {
+        showToast('🎉 全部行程已完成！可點擊重設再次瀏覽');
+      }
+    }
+
+    function renderNextStopWidgets() {
+      const state = getTripState();
+      const total = itineraryData.stops.length;
+      const doneCount = state.visitedIds.length;
+      document.getElementById('badge-itin-prog').textContent = `${doneCount}/${total}`;
+
+      const next = getNextStop(state);
+      const card = document.getElementById('next-stop-card');
+      const hud = document.getElementById('floating-next-hud');
+
+      if (!next) {
+        card.className = 'next-stop-card completed-all';
+        card.innerHTML = `
+          <div class="next-stop-top">
+            <span class="next-eyebrow"><i class="fa-solid fa-champagne-glasses"></i> 旅程圓滿完成</span>
+            <span class="next-progress-pill">${doneCount} / ${total} 站完成</span>
+          </div>
+          <div class="next-stop-name" style="margin-bottom:4px;">🎉 妞妞生日南庄慶生露營大成功！</div>
+          <div class="next-stop-tip">三天兩夜 13 個站點全部打卡完成，祝你們帶著滿滿回憶平安回家！</div>
+          <div class="next-stop-actions">
+            <button type="button" class="next-btn-done" onclick="resetTripProgress()">
+              <i class="fa-solid fa-rotate-left"></i> 重設進度重新預演
+            </button>
+          </div>
+        `;
+        hud.classList.remove('visible');
+        return;
+      }
+
+      const dayInfo = itineraryData.days.find(d => d.day === next.day);
+      const navUrl = getGoogleNavUrl(next);
+      let gpsDistStr = '';
+      if (userGpsPos) {
+        const km = haversineKm(userGpsPos.lat, userGpsPos.lng, next.lat, next.lng);
+        gpsDistStr = `・距目前位置約 ${km < 1 ? Math.round(km*1000) + 'm' : km.toFixed(1) + ' km'}`;
+      }
+
+      card.className = 'next-stop-card';
+      card.innerHTML = `
+        <div class="next-stop-top">
+          <span class="next-eyebrow"><i class="fa-solid fa-location-arrow"></i> 下一站去哪裡 ・ ${dayInfo.shortLabel}</span>
+          <span class="next-progress-pill">第 ${next.order} / ${total} 站</span>
+        </div>
+        <div class="next-stop-title-row">
+          <div class="next-stop-name"><i class="fa-solid ${next.icon}" style="margin-right:5px; color:#FCD34D;"></i>${next.shortName}</div>
+          <span class="next-stop-time">${next.time}</span>
+        </div>
+        <div class="next-stop-leg">
+          <i class="fa-solid fa-route" style="color:#FDE68A;"></i>
+          <span>${next.legFromPrev}${gpsDistStr}</span>
+        </div>
+        <div class="next-stop-tip">${next.keyTip}</div>
+        <div class="next-stop-actions">
+          <a class="next-btn-nav" href="${navUrl}" target="_blank" rel="noopener">
+            <i class="fa-solid fa-diamond-turn-right"></i> Google 導航
+          </a>
+          <button type="button" class="next-btn-done" onclick="toggleStopVisited('${next.id}', true)">
+            <i class="fa-solid fa-check"></i> 完成 → 下一站
+          </button>
+          <button type="button" class="next-btn-icon" onclick="stepNextStop(-1)" title="切換至上一站" aria-label="上一站">
+            <i class="fa-solid fa-chevron-left"></i>
+          </button>
+          <button type="button" class="next-btn-icon" onclick="stepNextStop(1)" title="略過並看下一站" aria-label="略過下一站">
+            <i class="fa-solid fa-chevron-right"></i>
+          </button>
+          <button type="button" class="next-btn-icon" onclick="focusStop('${next.id}', true)" title="查看本站詳情" aria-label="看詳情">
+            <i class="fa-solid fa-circle-info"></i>
+          </button>
+        </div>
+      `;
+
+      // Floating Map HUD
+      if (workspaceMode !== 'camps') {
+        hud.innerHTML = `
+          <div class="hud-info" onclick="focusStop('${next.id}', true)">
+            <div class="hud-label"><i class="fa-solid fa-location-arrow"></i> 下一站去哪裡 ・ ${dayInfo.shortLabel} ${next.time}</div>
+            <div class="hud-name">${next.order}. ${next.shortName}</div>
+            <div class="hud-sub">${next.keyTip}</div>
+          </div>
+          <div class="hud-actions">
+            <a class="hud-btn-nav" href="${navUrl}" target="_blank" rel="noopener">
+              <i class="fa-solid fa-diamond-turn-right"></i> 導航
+            </a>
+            <button type="button" class="hud-btn-done" onclick="toggleStopVisited('${next.id}', true)" title="完成此站並前往下一站">
+              <i class="fa-solid fa-check"></i>
+            </button>
+          </div>
+        `;
+        hud.classList.add('visible');
+      } else {
+        hud.classList.remove('visible');
+      }
+    }
+
+    // =========================================================================
+    // ITINERARY TIMELINE & MAP RENDERING
+    // =========================================================================
+    function filterItineraryDay(day) {
+      activeDayFilter = day;
+      document.querySelectorAll('.day-pill').forEach(p => p.classList.remove('active'));
+      const pill = document.getElementById(`day-pill-${day}`);
+      if (pill) pill.classList.add('active');
+      renderItineraryList();
+      renderItineraryMap();
+      fitItineraryDay(day);
+    }
+
+    function renderDayRouteToolbar() {
+      const tb = document.getElementById('day-route-toolbar');
+      if (activeDayFilter === 'all') {
+        tb.innerHTML = `
+          <span><i class="fa-solid fa-cake-candles" style="color:var(--amber-bright);"></i> 12/11 妞妞生日慶生 ・ 點圓圈可打卡</span>
+          <a class="route-gmaps-link" href="${getDayMultiStopUrl(1)}" target="_blank" rel="noopener">
+            <i class="fa-solid fa-map-location-dot"></i> Day 1 全路線導航
+          </a>
+        `;
+      } else {
+        const d = itineraryData.days.find(x => x.day === activeDayFilter);
+        tb.innerHTML = `
+          <span>${d.dateLabel} ・ ${d.theme}</span>
+          <a class="route-gmaps-link" href="${getDayMultiStopUrl(activeDayFilter)}" target="_blank" rel="noopener">
+            <i class="fa-solid fa-map-location-dot"></i> 開啟 Day ${activeDayFilter} 多點導航
+          </a>
+        `;
+      }
+    }
+
+    function renderItineraryList() {
+      renderDayRouteToolbar();
+      const container = document.getElementById('itinerary-list');
+      container.innerHTML = '';
+
+      const state = getTripState();
+      const next = getNextStop(state);
+      const visibleDays = activeDayFilter === 'all'
+        ? itineraryData.days
+        : itineraryData.days.filter(d => d.day === activeDayFilter);
+
+      visibleDays.forEach(dayObj => {
+        const dayStops = itineraryData.stops.filter(s => s.day === dayObj.day);
+
+        // Day Header Banner
+        const header = document.createElement('div');
+        header.className = 'day-group-header';
+        header.style.borderLeft = `4px solid ${dayObj.color}`;
+        header.innerHTML = `
+          <div class="day-group-top">
+            <span class="day-group-badge" style="background:${dayObj.color};">Day ${dayObj.day} ・ ${dayObj.dateLabel}</span>
+            <span style="font-size:0.71rem; color:var(--text-muted); font-weight:600;">${dayStops.length} 站</span>
+          </div>
+          <div class="day-group-title">${dayObj.theme}</div>
+          <div class="day-group-desc">${dayObj.summary}</div>
+          <div class="day-group-actions">
+            <a class="day-mini-btn" href="${getDayMultiStopUrl(dayObj.day)}" target="_blank" rel="noopener">
+              <i class="fa-solid fa-diamond-turn-right"></i> Google 本日多點導航
+            </a>
+            <button type="button" class="day-mini-btn" onclick="fitItineraryDay(${dayObj.day})">
+              <i class="fa-solid fa-map"></i> 聚焦本日地圖
+            </button>
+          </div>
+        `;
+        container.appendChild(header);
+
+        // Stop Timeline
+        const timeline = document.createElement('div');
+        timeline.className = 'stop-timeline';
+
+        dayStops.forEach(stop => {
+          const isVisited = state.visitedIds.includes(stop.id);
+          const isNext = next && next.id === stop.id;
+          const isSelected = drawerMode === 'stop' && activeStopId === stop.id;
+          const memo = state.stopMemos[stop.id] || '';
+
+          const card = document.createElement('div');
+          let cls = ['stop-card'];
+          if (isNext) cls.push('is-next');
+          if (isVisited) cls.push('is-visited');
+          if (isSelected) cls.push('is-selected');
+          card.className = cls.join(' ');
+          card.id = `stop-card-${stop.id}`;
+          card.onclick = () => focusStop(stop.id, true);
+
+          card.innerHTML = `
+            <div class="stop-check-col">
+              <button type="button"
+                class="stop-check-btn ${isVisited ? 'visited' : (isNext ? 'next-ring' : '')}"
+                onclick="event.stopPropagation(); toggleStopVisited('${stop.id}', false)"
+                title="${isVisited ? '取消完成標記' : '標記已抵達／完成'}"
+                aria-label="切換站點完成狀態">
+                ${isVisited ? '<i class="fa-solid fa-check"></i>' : stop.order}
+              </button>
+            </div>
+            <div class="stop-content">
+              <div class="stop-top-row">
+                <div class="stop-title">${stop.name}</div>
+                <span class="stop-time-pill">${stop.time}</span>
+              </div>
+              <div class="stop-meta-row">
+                ${isNext ? '<span class="stop-tag-next">NEXT 下一站</span>' : ''}
+                ${stop.badge ? `<span class="${stop.optional ? 'stop-tag-opt' : 'stop-tag-warn'}">${stop.badge}</span>` : ''}
+                <span><i class="fa-solid ${stop.icon}"></i> ${stop.category}</span>
+                <span><i class="fa-solid fa-star" style="color:var(--amber);"></i> ${stop.rating}</span>
+              </div>
+              <div class="stop-tip-line">${stop.keyTip}</div>
+              ${memo.trim() ? `<div class="note-snippet" style="margin-bottom:6px;"><i class="fa-solid fa-pen"></i> ${escapeHtml(memo)}</div>` : ''}
+              <div class="stop-card-footer">
+                <span class="stop-leg-mini"><i class="fa-solid fa-car-side"></i> ${stop.legFromPrev}</span>
+                <div class="stop-inline-actions">
+                  <a class="stop-nav-pill" href="${getGoogleNavUrl(stop)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">
+                    <i class="fa-solid fa-diamond-turn-right"></i> 導航
+                  </a>
+                  <span class="stop-detail-link">詳情 <i class="fa-solid fa-chevron-right"></i></span>
+                </div>
+              </div>
+            </div>
+          `;
+          timeline.appendChild(card);
+        });
+
+        container.appendChild(timeline);
+      });
+    }
+
+    function renderItineraryMap() {
+      itineraryLayerGroup.clearLayers();
+      Object.keys(stopMarkers).forEach(k => delete stopMarkers[k]);
+
+      const state = getTripState();
+      const next = getNextStop(state);
+      const campStop = itineraryData.stops.find(s => s.id === 'd1-4');
+
+      // Draw Route Polylines per day
+      itineraryData.days.forEach(dayObj => {
+        const isHighlighted = activeDayFilter === 'all' || activeDayFilter === dayObj.day;
+        const dayStops = itineraryData.stops.filter(s => s.day === dayObj.day);
+        const coords = [];
+        if (dayObj.day === 2 || dayObj.day === 3) {
+          coords.push([campStop.lat, campStop.lng]);
+        }
+        dayStops.forEach(s => coords.push([s.lat, s.lng]));
+
+        L.polyline(coords, {
+          color: dayObj.color,
+          weight: isHighlighted ? 4.5 : 2.5,
+          opacity: isHighlighted ? 0.85 : 0.22,
+          dashArray: dayObj.day === 2 ? '8, 6' : (dayObj.day === 3 ? '12, 6' : null),
+          lineJoin: 'round'
+        }).addTo(itineraryLayerGroup);
+      });
+
+      // Deduplicate pins that share exact coordinates (e.g., Camp appears D1-4 & D2-6; Home D1-1 & D3-3)
+      // Give slight visual offset only if both are visible on same view so both are clickable!
+      itineraryData.stops.forEach(stop => {
+        const isHighlighted = activeDayFilter === 'all' || activeDayFilter === stop.day;
+        if (!isHighlighted) return;
+
+        let lat = stop.lat;
+        let lng = stop.lng;
+        if (stop.id === 'd2-6' && activeDayFilter === 'all') {
+          // Skip overlapping return-to-camp pin on all-days overview unless it's the next stop
+          if (!next || next.id !== 'd2-6') return;
+        }
+        if (stop.id === 'd3-3' && activeDayFilter === 'all') {
+          if (!next || next.id !== 'd3-3') return;
+        }
+
+        const isVisited = state.visitedIds.includes(stop.id);
+        const isNext = next && next.id === stop.id;
+        const markerCls = [
+          'itin-marker',
+          `day-${stop.day}`,
+          stop.isCamp ? 'is-camp' : '',
+          isVisited ? 'is-visited' : '',
+          isNext ? 'is-next' : ''
+        ].filter(Boolean).join(' ');
+
+        const labelHtml = stop.isCamp
+          ? '<i class="fa-solid fa-campground"></i>'
+          : (isVisited ? '<i class="fa-solid fa-check"></i>' : stop.order);
+
+        const icon = L.divIcon({
+          className: '',
+          html: `<div class="${markerCls}">${labelHtml}</div>`,
+          iconSize: stop.isCamp ? [38, 38] : [34, 34],
+          iconAnchor: stop.isCamp ? [19, 19] : [17, 17],
+          popupAnchor: [0, -18]
+        });
+
+        const marker = L.marker([lat, lng], { icon, zIndexOffset: isNext ? 800 : (stop.isCamp ? 500 : 100) })
+          .addTo(itineraryLayerGroup);
+
+        const popupHtml = `
+          <div class="popup-container">
+            <div class="popup-title">${stop.order}. ${stop.shortName}</div>
+            <div class="popup-row"><strong>Day ${stop.day}</strong> ・ ${stop.time} ・ ★ ${stop.rating}</div>
+            <div class="popup-row">${stop.keyTip}</div>
+            <a class="popup-nav-btn" href="${getGoogleNavUrl(stop)}" target="_blank" rel="noopener">
+              <i class="fa-solid fa-diamond-turn-right"></i> 開啟 Google 地圖導航
+            </a>
+          </div>
+        `;
+        marker.bindPopup(popupHtml);
+        marker.on('click', () => focusStop(stop.id, true));
+        stopMarkers[stop.id] = marker;
+      });
+    }
+
+    function renderItineraryAll() {
+      renderNextStopWidgets();
+      renderItineraryList();
+      if (workspaceMode !== 'camps') renderItineraryMap();
+    }
+
+    function focusStop(stopId, openDrawer = true) {
+      const stop = itineraryData.stops.find(s => s.id === stopId);
+      if (!stop) return;
+      activeStopId = stopId;
+      drawerMode = 'stop';
+
+      document.querySelectorAll('.stop-card').forEach(el => el.classList.remove('is-selected'));
+      const card = document.getElementById(`stop-card-${stopId}`);
+      if (card) {
+        card.classList.add('is-selected');
+        card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+
+      const targetMarker = stopMarkers[stopId] || (stop.id === 'd2-6' ? stopMarkers['d1-4'] : (stop.id === 'd3-3' ? stopMarkers['d1-1'] : null));
+      map.flyTo([stop.lat, stop.lng], 13, { duration: 0.85 });
+      if (targetMarker) targetMarker.openPopup();
+
+      if (openDrawer) openStopDetailDrawer(stop);
+    }
+
+    function openStopDetailDrawer(stop) {
+      drawerMode = 'stop';
+      activeStopId = stop.id;
+      const state = getTripState();
+      const isVisited = state.visitedIds.includes(stop.id);
+      const next = getNextStop(state);
+      const isNext = next && next.id === stop.id;
+      const prevStop = getPrevStopOf(stop);
+      const dayInfo = itineraryData.days.find(d => d.day === stop.day);
+      const memo = state.stopMemos[stop.id] || '';
+
+      document.getElementById('drawer-title').textContent = `${stop.order}. ${stop.name}`;
+      document.getElementById('drawer-meta').innerHTML = `
+        <span class="day-group-badge" style="background:${dayInfo.color}; font-size:0.68rem;">Day ${stop.day}・${dayInfo.dateLabel}</span>
+        <span>${stop.category}</span>
+        <span>・</span>
+        <span><i class="fa-solid fa-star" style="color:var(--amber);"></i> ${stop.rating}</span>
+      `;
+      document.getElementById('drawer-prev-label').textContent = '上一站';
+      document.getElementById('drawer-next-label').textContent = '下一站';
+
+      const contactHtml = [];
+      if (stop.phone) {
+        contactHtml.push(`<a class="contact-chip" href="tel:${stop.phone.replace(/[^0-9+]/g, '')}"><i class="fa-solid fa-phone"></i> ${stop.phone}</a>`);
+      }
+      if (stop.lineId) {
+        contactHtml.push(`<button type="button" class="contact-chip" onclick="copyTextWithToast('${stop.lineId}', '已複製官方 LINE ID：${stop.lineId}')"><i class="fa-brands fa-line"></i> LINE: ${stop.lineId}</button>`);
+      }
+      if (stop.website) {
+        contactHtml.push(`<a class="contact-chip" href="${stop.website}" target="_blank" rel="noopener"><i class="fa-solid fa-globe"></i> 官方網站</a>`);
+      }
+
+      document.getElementById('drawer-body').innerHTML = `
+        <div class="stop-action-strip">
+          <button type="button" class="stop-state-btn ${isVisited ? 'is-done' : ''}" onclick="toggleStopVisited('${stop.id}', false)">
+            <i class="${isVisited ? 'fa-solid fa-circle-check' : 'fa-regular fa-circle'}"></i>
+            ${isVisited ? '已完成此站' : '標記已抵達'}
+          </button>
+          <button type="button" class="stop-state-btn ${isNext ? 'is-target' : ''}" onclick="setPinnedNextStop('${stop.id}')">
+            <i class="fa-solid fa-location-arrow"></i>
+            ${isNext ? '目前為下一站' : '設為下一站'}
+          </button>
+        </div>
+
+        <div class="drawer-highlights">
+          <div class="hl-card">
+            <div class="hl-label">預計時間</div>
+            <div class="hl-val">${stop.time}</div>
+          </div>
+          <div class="hl-card">
+            <div class="hl-label">建議停留</div>
+            <div class="hl-val">${stop.stayDuration}</div>
+          </div>
+          <div class="hl-card" style="grid-column: span 2;">
+            <div class="hl-label">營業／開放時間</div>
+            <div class="hl-val">${stop.hours}</div>
+          </div>
+        </div>
+
+        <div class="drawer-address-box">
+          <div class="addr-line">
+            <div><i class="fa-solid fa-location-dot" style="color:var(--pine-mid); margin-right:5px;"></i><strong>地址：</strong>${stop.address}</div>
+            <button type="button" class="addr-copy-btn" onclick="copyTextWithToast('${stop.address.replace(/'/g, "\\'")}', '已複製地址！')">複製</button>
+          </div>
+          ${contactHtml.length > 0 ? `<div class="contact-chips">${contactHtml.join('')}</div>` : ''}
+        </div>
+
+        <div class="drawer-callout">
+          <div><strong>🚗 本段銜接：</strong>${stop.legFromPrev}</div>
+          <div style="margin-top:4px;"><strong>➡️ 下一段預告：</strong>${stop.driveToNext}</div>
+        </div>
+
+        <div style="font-size:0.81rem; line-height:1.6; color:var(--text-main);">
+          ${stop.summary}
+        </div>
+
+        <div class="drawer-bullets">
+          ${stop.bullets.map(b => `
+            <div class="drawer-bullet-item">
+              <i class="fa-solid fa-circle-dot"></i>
+              <div>${b}</div>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="drawer-review-section">
+          <div class="review-section-title">
+            <span><i class="fa-solid fa-note-sticky"></i> 本站個人備忘（例：蛋糕預訂編號、想吃清單）</span>
+          </div>
+          <textarea
+            class="review-textarea"
+            id="stop-memo-${stop.id}"
+            placeholder="輸入本站備忘筆記（自動儲存至瀏覽器）..."
+            oninput="onStopMemoInput('${stop.id}')"
+            onblur="saveStopMemo('${stop.id}')"
+            aria-label="本站個人備忘"
+          >${escapeHtml(memo)}</textarea>
+          <div class="review-footer">
+            <span class="save-indicator" id="stop-memo-ind-${stop.id}">自動儲存至瀏覽器</span>
+            <button type="button" class="btn-note-mini save" onclick="saveStopMemo('${stop.id}', true)"><i class="fa-solid fa-floppy-disk"></i> 儲存</button>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('drawer-footer').innerHTML = `
+        <a class="drawer-btn drawer-btn-map" href="${getGoogleLegUrl(prevStop, stop)}" target="_blank" rel="noopener">
+          <i class="fa-solid fa-route"></i> ${prevStop ? '上一站→此站' : '查看地圖'}
+        </a>
+        <a class="drawer-btn drawer-btn-nav" href="${getGoogleNavUrl(stop)}" target="_blank" rel="noopener">
+          <i class="fa-solid fa-diamond-turn-right"></i> 立即 Google 導航
+        </a>
+      `;
+
+      document.getElementById('detail-drawer').classList.add('open');
+    }
+
+    function onStopMemoInput(stopId) {
+      const ind = document.getElementById(`stop-memo-ind-${stopId}`);
+      if (ind) {
+        ind.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> 儲存中...`;
+        ind.className = 'save-indicator saving';
+      }
+      clearTimeout(inputDebounceTimers[stopId]);
+      inputDebounceTimers[stopId] = setTimeout(() => saveStopMemo(stopId), 450);
+    }
+
+    function saveStopMemo(stopId, showMsg = false) {
+      const ta = document.getElementById(`stop-memo-${stopId}`);
+      if (!ta) return;
+      const state = getTripState();
+      state.stopMemos[stopId] = ta.value;
+      saveTripState(state);
+      const ind = document.getElementById(`stop-memo-ind-${stopId}`);
+      if (ind) {
+        ind.innerHTML = `<i class="fa-solid fa-check"></i> 已儲存 (${getFormattedCurrentTime()})`;
+        ind.className = 'save-indicator';
+      }
+      renderItineraryList();
+      if (showMsg) showToast('已儲存本站備忘！');
+    }
+
+    // =========================================================================
+    // CHECKLIST PANEL
+    // =========================================================================
+    function renderChecklist() {
+      const state = getTripState();
+      const body = document.getElementById('checklist-body');
+      body.innerHTML = '';
+
+      let totalCount = 0;
+      let checkedCount = 0;
+
+      itineraryData.checklist.forEach(group => {
+        totalCount += group.items.length;
+        const gDone = group.items.filter(i => state.checkedItems.includes(i.id)).length;
+        checkedCount += gDone;
+
+        const card = document.createElement('div');
+        card.className = 'check-group-card';
+        card.innerHTML = `
+          <div class="check-group-title">
+            <span><i class="fa-solid ${group.icon}" style="color:var(--pine-mid); margin-right:6px;"></i>${group.group}</span>
+            <span style="font-size:0.72rem; color:var(--text-muted);">${gDone}/${group.items.length}</span>
+          </div>
+          ${group.items.map(item => {
+            const isChecked = state.checkedItems.includes(item.id);
+            return `
+              <label class="check-item-row ${isChecked ? 'checked' : ''}">
+                <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleChecklistItem('${item.id}')">
+                <span class="check-item-text">
+                  ${escapeHtml(item.text)}
+                  ${item.urgent ? '<span class="check-urgent-dot">必注意</span>' : ''}
+                </span>
+              </label>
+            `;
+          }).join('')}
+        `;
+        body.appendChild(card);
+      });
+
+      // Custom items group
+      if (state.customItems.length > 0) {
+        totalCount += state.customItems.length;
+        const cDone = state.customItems.filter(i => state.checkedItems.includes(i.id)).length;
+        checkedCount += cDone;
+
+        const customCard = document.createElement('div');
+        customCard.className = 'check-group-card';
+        customCard.innerHTML = `
+          <div class="check-group-title">
+            <span><i class="fa-solid fa-star" style="color:var(--amber-bright); margin-right:6px;"></i>我的自訂清單</span>
+            <span style="font-size:0.72rem; color:var(--text-muted);">${cDone}/${state.customItems.length}</span>
+          </div>
+          ${state.customItems.map(item => {
+            const isChecked = state.checkedItems.includes(item.id);
+            return `
+              <div class="check-item-row ${isChecked ? 'checked' : ''}">
+                <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleChecklistItem('${item.id}')">
+                <span class="check-item-text" onclick="toggleChecklistItem('${item.id}')">${escapeHtml(item.text)}</span>
+                <button type="button" class="check-del-btn" onclick="deleteCustomChecklistItem('${item.id}')" title="刪除項目" aria-label="刪除"><i class="fa-solid fa-xmark"></i></button>
+              </div>
+            `;
+          }).join('')}
+        `;
+        body.appendChild(customCard);
+      }
+
+      // D-Zone Provided Amenities & Camp Rules
+      const rulesBox = document.createElement('div');
+      rulesBox.className = 'camp-rules-box';
+      rulesBox.innerHTML = `
+        <h4><i class="fa-solid fa-campground"></i> 南庄・慢生活 D 區已附設裝備（免自備）</h4>
+        <ul>
+          ${itineraryData.campSpecs.provided.map(p => `<li>${p}</li>`).join('')}
+        </ul>
+        <h4><i class="fa-solid fa-shield-halved"></i> 營區重要規範提醒</h4>
+        <ul style="margin-bottom:0;">
+          ${itineraryData.campSpecs.rules.map(r => `<li>${r}</li>`).join('')}
+        </ul>
+      `;
+      body.appendChild(rulesBox);
+
+      const pct = totalCount > 0 ? Math.round((checkedCount / totalCount) * 100) : 0;
+      document.getElementById('checklist-progress-text').textContent = `行前準備進度：${checkedCount} / ${totalCount} (${pct}%)`;
+      document.getElementById('checklist-prog-bar').style.width = `${pct}%`;
+      document.getElementById('badge-check-prog').textContent = `${checkedCount}/${totalCount}`;
+    }
+
+    function toggleChecklistItem(itemId) {
+      const state = getTripState();
+      const idx = state.checkedItems.indexOf(itemId);
+      if (idx === -1) state.checkedItems.push(itemId);
+      else state.checkedItems.splice(idx, 1);
+      saveTripState(state);
+      renderChecklist();
+    }
+
+    function addCustomChecklistItem(e) {
+      e.preventDefault();
+      const inp = document.getElementById('custom-check-input');
+      const text = inp.value.trim();
+      if (!text) return;
+      const state = getTripState();
+      state.customItems.push({ id: 'custom-' + Date.now(), text });
+      saveTripState(state);
+      inp.value = '';
+      renderChecklist();
+      showToast(`已新增行前項目：${text}`);
+    }
+
+    function deleteCustomChecklistItem(itemId) {
+      const state = getTripState();
+      state.customItems = state.customItems.filter(i => i.id !== itemId);
+      state.checkedItems = state.checkedItems.filter(id => id !== itemId);
+      saveTripState(state);
+      renderChecklist();
+    }
+
+    function resetChecklist() {
+      if (!confirm('確定要清空所有行前裝備勾選狀態嗎？')) return;
+      const state = getTripState();
+      state.checkedItems = [];
+      saveTripState(state);
+      renderChecklist();
+      showToast('已重設裝備清單勾選狀態');
+    }
+
+    // =========================================================================
+    // CAMPS ARCHIVE PANEL (Original Features Preserved)
+    // =========================================================================
+    function getStatusChipHtml(camp, status) {
+      if (camp.selected) return `<span class="status-chip chip-selected"><i class="fa-solid fa-crown"></i> 已選定定案</span>`;
       if (status === 'favorite') return `<span class="status-chip chip-fav"><i class="fa-solid fa-star"></i> 首選</span>`;
       if (status === 'considering') return `<span class="status-chip chip-consider"><i class="fa-solid fa-clock"></i> 考慮中</span>`;
       if (status === 'rejected') return `<span class="status-chip chip-reject"><i class="fa-solid fa-xmark"></i> 已淘汰</span>`;
@@ -1355,10 +3268,10 @@
       reviews[id].updatedAt = getFormattedCurrentTime();
       saveAllReviews(reviews);
 
-      updateMarkerAppearance(id, newStatus);
+      updateCampMarkerAppearance(id, newStatus);
       renderCampList(currentFilter);
 
-      if (activeCampId === id) {
+      if (drawerMode === 'camp' && activeCampId === id) {
         document.querySelectorAll('#detail-drawer .status-pill').forEach(p => {
           p.classList.toggle('active', p.getAttribute('data-status') === newStatus);
         });
@@ -1374,10 +3287,9 @@
     function saveCampNote(id, showToastMsg = false) {
       const textarea = document.getElementById(`drawer-note-${id}`);
       if (!textarea) return;
-      const notes = textarea.value;
       const reviews = getReviews();
       if (!reviews[id]) reviews[id] = { status: 'none', notes: '', updatedAt: '' };
-      reviews[id].notes = notes;
+      reviews[id].notes = textarea.value;
       reviews[id].updatedAt = getFormattedCurrentTime();
       saveAllReviews(reviews);
 
@@ -1396,8 +3308,8 @@
         ind.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> 儲存中...`;
         ind.className = 'save-indicator saving';
       }
-      clearTimeout(inputDebounceTimers[id]);
-      inputDebounceTimers[id] = setTimeout(() => saveCampNote(id), 450);
+      clearTimeout(inputDebounceTimers['camp-' + id]);
+      inputDebounceTimers['camp-' + id] = setTimeout(() => saveCampNote(id), 450);
     }
 
     function appendQuickTag(id, tagText) {
@@ -1449,9 +3361,7 @@
       const evaluated = favCount + considerCount + rejectCount;
       const total = camps.length;
       document.getElementById('progress-text').textContent = `評估進度：${evaluated} / ${total}`;
-      document.getElementById('progress-breakdown').textContent = evaluated > 0
-        ? `首選 ${favCount} ・ 考慮 ${considerCount} ・ 淘汰 ${rejectCount}`
-        : '點擊營區開始評估';
+      document.getElementById('progress-breakdown').textContent = `已定案 #02 ・ 首選 ${favCount} ・ 考慮 ${considerCount}`;
       document.getElementById('prog-fav').style.width = `${(favCount / total) * 100}%`;
       document.getElementById('prog-consider').style.width = `${(considerCount / total) * 100}%`;
       document.getElementById('prog-reject').style.width = `${(rejectCount / total) * 100}%`;
@@ -1459,7 +3369,7 @@
       const shortlistCount = favCount + considerCount;
       const bar = document.getElementById('floating-compare-bar');
       const txt = document.getElementById('floating-compare-text');
-      if (shortlistCount > 0) {
+      if (workspaceMode === 'camps' && shortlistCount > 0) {
         txt.textContent = `已標記 ${favCount} 家首選・${considerCount} 家考慮中`;
         bar.classList.add('visible');
       } else {
@@ -1467,54 +3377,16 @@
       }
     }
 
-    function showToast(msg) {
-      const toast = document.getElementById('toast');
-      document.getElementById('toast-text').textContent = msg;
-      toast.classList.add('show');
-      clearTimeout(window.toastTimer);
-      window.toastTimer = setTimeout(() => toast.classList.remove('show'), 2800);
-    }
-
-    // Map Setup
-    const googleRoadmap = L.tileLayer('https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', {
-      maxZoom: 20, attribution: '&copy; Google Maps'
-    });
-    const googleSatellite = L.tileLayer('https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}', {
-      maxZoom: 20, attribution: '&copy; Google Maps Satellite'
-    });
-    const map = L.map('map', { center: [24.64, 121.18], zoom: 10, layers: [googleRoadmap] });
-
-    let currentLayer = 'roadmap';
-    function toggleLayer() {
-      const label = document.getElementById('layer-btn-label');
-      if (currentLayer === 'roadmap') {
-        map.removeLayer(googleRoadmap);
-        map.addLayer(googleSatellite);
-        currentLayer = 'satellite';
-        label.textContent = '切換標準地圖';
-      } else {
-        map.removeLayer(googleSatellite);
-        map.addLayer(googleRoadmap);
-        currentLayer = 'roadmap';
-        label.textContent = '切換衛星空照圖';
-      }
-    }
-
-    function fitAllCamps() {
-      const bounds = L.latLngBounds(camps.map(c => [c.lat, c.lng]));
-      map.flyToBounds(bounds.pad(0.18), { duration: 0.9 });
-    }
-
-    function updateMarkerAppearance(id, status) {
-      const marker = markers[id];
+    function updateCampMarkerAppearance(id, status) {
+      const marker = campMarkers[id];
       const camp = camps.find(c => c.id === id);
       if (!marker || !camp) return;
 
       let markerClass = camp.sink_hot_water ? 'marker-hot' : 'marker-std';
       let label = `#${camp.id}`;
-      if (status === 'favorite') {
+      if (camp.selected || status === 'favorite') {
         markerClass += ' marker-fav';
-        label = `★${camp.id}`;
+        label = camp.selected ? '★02' : `★${camp.id}`;
       } else if (status === 'considering') {
         markerClass += ' marker-consider';
       } else if (status === 'rejected') {
@@ -1531,29 +3403,28 @@
       marker.setIcon(icon);
     }
 
-    function refreshAllMarkers() {
+    function refreshAllCampMarkers() {
       const reviews = getReviews();
-      camps.forEach(c => updateMarkerAppearance(c.id, reviews[c.id]?.status || 'none'));
+      camps.forEach(c => updateCampMarkerAppearance(c.id, reviews[c.id]?.status || 'none'));
     }
 
-    function createMarkers() {
+    function createCampMarkers() {
       camps.forEach(camp => {
-        const marker = L.marker([camp.lat, camp.lng]).addTo(map);
+        const marker = L.marker([camp.lat, camp.lng]).addTo(campsLayerGroup);
         const popupHtml = `
           <div class="popup-container">
-            <div class="popup-title">#${camp.id < 10 ? '0' + camp.id : camp.id} ${camp.name}</div>
+            <div class="popup-title">${camp.selected ? '👑 ' : ''}#${camp.id < 10 ? '0' + camp.id : camp.id} ${camp.name}</div>
             <div class="popup-row">海拔 ${camp.altitude} ・ ${camp.price_range}</div>
             <div class="popup-row">${camp.sink_hot_water ? '水槽有熱水' : '水槽冷水'} / ${camp.water_dispenser ? '有飲水機' : '無飲水機'}</div>
           </div>
         `;
         marker.bindPopup(popupHtml);
         marker.on('click', () => focusCamp(camp.id));
-        markers[camp.id] = marker;
+        campMarkers[camp.id] = marker;
       });
-      refreshAllMarkers();
+      refreshAllCampMarkers();
     }
 
-    // Search, Filter & Sort
     function onSearchInput(val) {
       document.getElementById('search-clear').classList.toggle('visible', val.length > 0);
       clearTimeout(searchDebounceTimer);
@@ -1653,7 +3524,7 @@
         listContainer.innerHTML = `
           <div class="empty-state">
             <i class="fa-solid fa-magnifying-glass-minus"></i>
-            <div>沒有符合「${searchQuery || '目前篩選條件'}」的營區</div>
+            <div>沒有符合「${escapeHtml(searchQuery || '目前篩選條件')}」的營區</div>
             <button class="filter-btn" style="margin:12px auto 0;" onclick="resetAllFilters()">重設篩選並顯示全部</button>
           </div>
         `;
@@ -1668,7 +3539,8 @@
 
         const card = document.createElement('div');
         let classes = ['camp-card'];
-        if (activeCampId === camp.id) classes.push('active');
+        if (camp.selected) classes.push('is-final-choice');
+        if (drawerMode === 'camp' && activeCampId === camp.id) classes.push('active');
         if (status === 'favorite') classes.push('status-favorite');
         else if (status === 'considering') classes.push('status-considering');
         else if (status === 'rejected') classes.push('status-rejected');
@@ -1679,7 +3551,7 @@
         card.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); focusCamp(camp.id); } };
 
         const notePreview = rev.notes && rev.notes.trim()
-          ? `<div class="note-snippet"><i class="fa-solid fa-pen"></i> ${rev.notes.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</div>`
+          ? `<div class="note-snippet"><i class="fa-solid fa-pen"></i> ${escapeHtml(rev.notes)}</div>`
           : `<span class="note-empty-hint"><i class="fa-regular fa-note-sticky"></i> 點擊查看詳情與寫筆記</span>`;
 
         card.innerHTML = `
@@ -1691,7 +3563,7 @@
                 <span class="card-rating"><i class="fa-solid fa-star"></i> ${camp.rating}</span>
               </div>
             </div>
-            ${getStatusChipHtml(status)}
+            ${getStatusChipHtml(camp, status)}
           </div>
           <div class="spec-grid">
             <div class="spec-item"><i class="fa-solid fa-mountain"></i><span class="spec-text">海拔 ${camp.altitude}</span></div>
@@ -1710,11 +3582,14 @@
       updateFilterCounts();
     }
 
-    // Focus Camp + Drawer Navigation
     function focusCamp(id) {
+      if (workspaceMode !== 'camps') {
+        switchWorkspaceMode('camps');
+      }
       const camp = camps.find(c => c.id === id);
       if (!camp) return;
       activeCampId = id;
+      drawerMode = 'camp';
 
       document.querySelectorAll('.camp-card').forEach(c => c.classList.remove('active'));
       const activeCard = document.getElementById(`card-${id}`);
@@ -1723,34 +3598,30 @@
         activeCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       }
 
-      if (markers[id]) {
+      if (campMarkers[id]) {
         map.flyTo([camp.lat, camp.lng], 13, { duration: 0.9 });
-        markers[id].openPopup();
+        campMarkers[id].openPopup();
       }
-
-      openDetailDrawer(camp);
+      openCampDetailDrawer(camp);
     }
 
-    function navigateDrawer(delta) {
-      const pool = currentFilteredIds.length > 0 ? currentFilteredIds : camps.map(c => c.id);
-      const idx = pool.indexOf(activeCampId);
-      const nextIdx = idx === -1 ? 0 : (idx + delta + pool.length) % pool.length;
-      focusCamp(pool[nextIdx]);
-    }
-
-    function openDetailDrawer(camp) {
+    function openCampDetailDrawer(camp) {
+      drawerMode = 'camp';
+      activeCampId = camp.id;
       const reviews = getReviews();
       const rev = reviews[camp.id] || { status: 'none', notes: '', updatedAt: '' };
       const status = rev.status || 'none';
       const idFmt = camp.id < 10 ? '0' + camp.id : camp.id;
-      const escapedNotes = rev.notes ? rev.notes.replace(/</g, '&lt;').replace(/>/g, '&gt;') : '';
 
       document.getElementById('drawer-title').textContent = `#${idFmt} ${camp.name}`;
       document.getElementById('drawer-meta').innerHTML = `
+        ${camp.selected ? '<span class="status-chip chip-selected" style="padding:2px 7px;"><i class="fa-solid fa-crown"></i> 已選定定案</span>' : ''}
         <span>${camp.region}</span>
         <span>・</span>
         <span><i class="fa-solid fa-star" style="color:var(--amber);"></i> ${camp.rating}</span>
       `;
+      document.getElementById('drawer-prev-label').textContent = '上一家';
+      document.getElementById('drawer-next-label').textContent = '下一家';
 
       document.getElementById('drawer-body').innerHTML = `
         <div class="drawer-highlights">
@@ -1795,7 +3666,7 @@
             oninput="onDrawerNoteInput(${camp.id})"
             onblur="saveCampNote(${camp.id})"
             aria-label="營區評估筆記"
-          >${escapedNotes}</textarea>
+          >${escapeHtml(rev.notes)}</textarea>
           <div class="review-footer">
             <span class="save-indicator" id="drawer-save-ind-${camp.id}">
               ${rev.updatedAt ? `<i class="fa-solid fa-check"></i> 上次更新 ${rev.updatedAt}` : '自動儲存至瀏覽器'}
@@ -1810,52 +3681,55 @@
         ${camp.special_notes ? `<div class="drawer-callout">${camp.special_notes}</div>` : ''}
 
         <div class="drawer-specs">
-          <div class="drawer-spec-row">
-            <i class="fa-solid fa-campground"></i>
-            <div><strong>包區營位：</strong>${camp.single_zone_type}</div>
-          </div>
-          <div class="drawer-spec-row">
-            <i class="fa-solid fa-mountain-sun"></i>
-            <div><strong>視野景觀：</strong>${camp.view_quality}</div>
-          </div>
-          <div class="drawer-spec-row">
-            <i class="fa-solid fa-bath"></i>
-            <div><strong>衛浴設施：</strong>${camp.bathroom}</div>
-          </div>
-          <div class="drawer-spec-row">
-            <i class="fa-solid fa-faucet-drip"></i>
-            <div><strong>水電熱水：</strong>${camp.hot_water_note}</div>
-          </div>
-          <div class="drawer-spec-row">
-            <i class="fa-solid fa-tents"></i>
-            <div><strong>搭帳方式：</strong>${camp.setup_mode}</div>
-          </div>
-          <div class="drawer-spec-row">
-            <i class="fa-solid fa-map-signs"></i>
-            <div><strong>周邊景點：</strong>${camp.attractions}</div>
-          </div>
+          <div class="drawer-spec-row"><i class="fa-solid fa-campground"></i><div><strong>包區營位：</strong>${camp.single_zone_type}</div></div>
+          <div class="drawer-spec-row"><i class="fa-solid fa-mountain-sun"></i><div><strong>視野景觀：</strong>${camp.view_quality}</div></div>
+          <div class="drawer-spec-row"><i class="fa-solid fa-bath"></i><div><strong>衛浴設施：</strong>${camp.bathroom}</div></div>
+          <div class="drawer-spec-row"><i class="fa-solid fa-faucet-drip"></i><div><strong>水電熱水：</strong>${camp.hot_water_note}</div></div>
+          <div class="drawer-spec-row"><i class="fa-solid fa-tents"></i><div><strong>搭帳方式：</strong>${camp.setup_mode}</div></div>
+          <div class="drawer-spec-row"><i class="fa-solid fa-map-signs"></i><div><strong>周邊景點：</strong>${camp.attractions}</div></div>
         </div>
       `;
 
       document.getElementById('drawer-footer').innerHTML = `
-        <a class="drawer-btn drawer-btn-map" href="https://www.google.com/maps/search/?api=1&query=${camp.lat},${camp.lng}" target="_blank" rel="noopener">
-          <i class="fa-solid fa-route"></i> Google 路線
+        <a class="drawer-btn drawer-btn-map" href="https://www.google.com/maps/dir/?api=1&destination=${camp.lat},${camp.lng}&travelmode=driving" target="_blank" rel="noopener">
+          <i class="fa-solid fa-route"></i> Google 導航
         </a>
         <a class="drawer-btn drawer-btn-book" href="${camp.booking_url}" target="_blank" rel="noopener">
-          <i class="fa-solid fa-arrow-up-right-from-square"></i> 線上查位 / 訂位
+          <i class="fa-solid fa-arrow-up-right-from-square"></i> 官方網站 / 訂位
         </a>
       `;
 
       document.getElementById('detail-drawer').classList.add('open');
     }
 
-    function closeDetailDrawer() {
-      document.getElementById('detail-drawer').classList.remove('open');
-      activeCampId = null;
-      document.querySelectorAll('.camp-card').forEach(c => c.classList.remove('active'));
+    function navigateDrawer(delta) {
+      if (drawerMode === 'stop') {
+        const pool = activeDayFilter === 'all'
+          ? itineraryData.stops
+          : itineraryData.stops.filter(s => s.day === activeDayFilter);
+        const idx = pool.findIndex(s => s.id === activeStopId);
+        const nextIdx = idx === -1 ? 0 : (idx + delta + pool.length) % pool.length;
+        focusStop(pool[nextIdx].id, true);
+      } else if (drawerMode === 'camp') {
+        const pool = currentFilteredIds.length > 0 ? currentFilteredIds : camps.map(c => c.id);
+        const idx = pool.indexOf(activeCampId);
+        const nextIdx = idx === -1 ? 0 : (idx + delta + pool.length) % pool.length;
+        focusCamp(pool[nextIdx]);
+      }
     }
 
-    // Compare Modal
+    function closeDetailDrawer() {
+      document.getElementById('detail-drawer').classList.remove('open');
+      activeStopId = null;
+      activeCampId = null;
+      drawerMode = null;
+      document.querySelectorAll('.camp-card').forEach(c => c.classList.remove('active'));
+      document.querySelectorAll('.stop-card').forEach(c => c.classList.remove('is-selected'));
+    }
+
+    // =========================================================================
+    // COMPARE MODAL
+    // =========================================================================
     function openCompareModal(tab = 'all') {
       renderCompareTable(tab);
       document.getElementById('compare-modal').classList.add('active');
@@ -1899,14 +3773,14 @@
         const idFmt = c.id < 10 ? '0' + c.id : c.id;
         let rowClass = status === 'favorite' ? 'row-fav' : (status === 'rejected' ? 'row-reject' : '');
         const userNoteHtml = rev.notes && rev.notes.trim()
-          ? `<div class="table-note-preview">${rev.notes.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</div>`
+          ? `<div class="table-note-preview">${escapeHtml(rev.notes)}</div>`
           : '';
 
         const tr = document.createElement('tr');
         tr.className = rowClass;
         tr.innerHTML = `
           <td style="min-width:140px;">
-            <span class="table-camp-link" onclick="jumpFromCompare(${c.id})">#${idFmt} ${c.name}</span>
+            <span class="table-camp-link" onclick="jumpFromCompare(${c.id})">${c.selected ? '👑 ' : ''}#${idFmt} ${c.name}</span>
             <div style="font-size:0.7rem; color:var(--text-muted); margin-top:2px;"><i class="fa-solid fa-star" style="color:var(--amber);"></i> ${c.rating}</div>
           </td>
           <td>
@@ -1928,7 +3802,50 @@
       });
     }
 
-    // Export Summary
+    // =========================================================================
+    // COPY, SYNC & BACKUP
+    // =========================================================================
+    function copyTextWithToast(text, toastMsg = '已複製到剪貼簿！') {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(toastMsg)).catch(() => fallbackCopyText(text, toastMsg));
+      } else {
+        fallbackCopyText(text, toastMsg);
+      }
+    }
+
+    function fallbackCopyText(text, toastMsg = '已複製到剪貼簿！') {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast(toastMsg);
+    }
+
+    function copyItinerarySummary() {
+      const state = getTripState();
+      const next = getNextStop(state);
+      let txt = `🏕️【2026/12/11~12/13 南庄・慢生活露營區 慶生行程】\n`;
+      txt += `選定營地：#02 南庄・慢生活露營區（D 區雙人輕露營）\n`;
+      if (next) txt += `📍 下一站：${next.shortName}（${next.time}）\n`;
+      txt += `🗺️ 互動導航網站：https://chenghsuanwu.github.io/camping-project/\n`;
+      txt += `--------------------------------------------------\n\n`;
+
+      itineraryData.days.forEach(d => {
+        txt += `📅 Day ${d.day}（${d.dateLabel}）：${d.theme}\n`;
+        const stops = itineraryData.stops.filter(s => s.day === d.day);
+        stops.forEach(s => {
+          const done = state.visitedIds.includes(s.id) ? '✅' : (next && next.id === s.id ? '👉' : '•');
+          txt += `  ${done} ${s.time}｜${s.name}\n     ${s.keyTip}\n`;
+          if (state.stopMemos[s.id]?.trim()) txt += `     📝 備忘：${state.stopMemos[s.id].trim()}\n`;
+        });
+        txt += `\n`;
+      });
+
+      copyTextWithToast(txt, '已複製完整三天兩夜行程摘要（可直接貼上 LINE）！');
+    }
+
     function copyAllReviewSummary() {
       const reviews = getReviews();
       const campsWithReview = camps.filter(c => {
@@ -1936,81 +3853,80 @@
         return r && (r.status !== 'none' || (r.notes && r.notes.trim().length > 0));
       });
       if (campsWithReview.length === 0) {
-        showToast('目前尚未填寫筆記或標記狀態！');
+        showToast('目前尚未填寫營地筆記或標記狀態！');
         return;
       }
 
-      let summary = `🏕️【2026/12/11~12/13 桃竹苗露營評估心得與決選筆記】\n`;
+      let summary = `🏕️【2026/12/11~12/13 桃竹苗露營評估心得（已定案 #02 南庄慢生活）】\n`;
       summary += `產生時間：${new Date().toLocaleString('zh-TW')}\n--------------------------------------------------\n\n`;
 
       const favorites = camps.filter(c => reviews[c.id]?.status === 'favorite');
       const considerings = camps.filter(c => reviews[c.id]?.status === 'considering');
       const rejecteds = camps.filter(c => reviews[c.id]?.status === 'rejected');
-      const others = camps.filter(c => (!reviews[c.id]?.status || reviews[c.id]?.status === 'none') && reviews[c.id]?.notes?.trim());
 
       if (favorites.length > 0) {
-        summary += `🌟【我的首選營地 (${favorites.length}處)】\n`;
+        summary += `🌟【首選營地 (${favorites.length}處)】\n`;
         favorites.forEach(c => {
           const rev = reviews[c.id];
-          summary += `• #${c.id < 10 ? '0' + c.id : c.id} ${c.name} (${c.altitude})\n  - 包區：${c.single_zone_type}\n`;
-          if (rev.notes?.trim()) summary += `  - 我的筆記：${rev.notes.trim()}\n`;
-          summary += `  - 訂位：${c.booking_url}\n\n`;
+          summary += `• #${c.id < 10 ? '0' + c.id : c.id} ${c.name} (${c.altitude})\n`;
+          if (rev.notes?.trim()) summary += `  - 筆記：${rev.notes.trim()}\n`;
         });
+        summary += `\n`;
       }
       if (considerings.length > 0) {
-        summary += `🤔【考慮中營地 (${considerings.length}處)】\n`;
+        summary += `🤔【考慮中 (${considerings.length}處)】\n`;
         considerings.forEach(c => {
-          const rev = reviews[c.id];
-          summary += `• #${c.id < 10 ? '0' + c.id : c.id} ${c.name} (${c.altitude})\n`;
-          if (rev.notes?.trim()) summary += `  - 我的筆記：${rev.notes.trim()}\n`;
-          summary += `  - 訂位：${c.booking_url}\n\n`;
-        });
-      }
-      if (rejecteds.length > 0) {
-        summary += `❌【已淘汰營地 (${rejecteds.length}處)】\n`;
-        rejecteds.forEach(c => {
           const rev = reviews[c.id];
           summary += `• #${c.id < 10 ? '0' + c.id : c.id} ${c.name}${rev.notes?.trim() ? ` (${rev.notes.trim()})` : ''}\n`;
         });
         summary += `\n`;
       }
-      if (others.length > 0) {
-        summary += `📝【其他備註】\n`;
-        others.forEach(c => {
-          summary += `• #${c.id < 10 ? '0' + c.id : c.id} ${c.name}：${reviews[c.id].notes.trim()}\n`;
+      if (rejecteds.length > 0) {
+        summary += `❌【已淘汰 (${rejecteds.length}處)】\n`;
+        rejecteds.forEach(c => {
+          summary += `• #${c.id < 10 ? '0' + c.id : c.id} ${c.name}\n`;
         });
       }
-
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(summary).then(() => showToast('已複製所有評估筆記摘要！')).catch(() => fallbackCopyText(summary));
-      } else {
-        fallbackCopyText(summary);
-      }
+      copyTextWithToast(summary, '已複製營地評估筆記摘要！');
     }
 
-    function fallbackCopyText(text) {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand('copy');
-      document.body.removeChild(ta);
-      showToast('已複製到剪貼簿！');
-    }
-
-    // Cross-Device Sync & Backup
     function utf8ToBase64(str) {
       return btoa(encodeURIComponent(str).replace(/%([0-9A-F]{2})/g, (m, p1) => String.fromCharCode('0x' + p1)));
     }
     function base64ToUtf8(str) {
       return decodeURIComponent(atob(str).split('').map(c => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2)).join(''));
     }
+
+    function getCombinedSyncPayload() {
+      return {
+        v: 2,
+        trip: getTripState(),
+        reviews: getReviews()
+      };
+    }
+
+    function applyCombinedSyncPayload(payload) {
+      if (!payload || typeof payload !== 'object') return false;
+      if (payload.v === 2 && payload.trip) {
+        saveTripState({ ...getTripState(), ...payload.trip });
+        if (payload.reviews) saveAllReviews({ ...getReviews(), ...payload.reviews });
+        return true;
+      }
+      // Backward compatible with v1 camp reviews JSON
+      saveAllReviews({ ...getReviews(), ...payload });
+      return true;
+    }
+
     function openSyncModal() {
-      const syncUrl = window.location.origin + window.location.pathname + '#sync=' + utf8ToBase64(JSON.stringify(getReviews()));
+      const syncUrl = window.location.origin + window.location.pathname + '#sync=' + utf8ToBase64(JSON.stringify(getCombinedSyncPayload()));
       document.getElementById('sync-url-input').value = syncUrl;
       const qr = document.getElementById('qrcode-container');
       qr.innerHTML = '';
-      new QRCode(qr, { text: syncUrl, width: 180, height: 180, colorDark: '#1B4332', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M });
+      try {
+        new QRCode(qr, { text: syncUrl, width: 180, height: 180, colorDark: '#1B4332', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.L });
+      } catch (e) {
+        qr.innerHTML = '<div style="font-size:0.75rem; color:var(--text-muted); padding:20px;">資料較長，請直接複製下方同步網址傳送到 LINE！</div>';
+      }
       document.getElementById('sync-modal').classList.add('active');
     }
     function closeSyncModal() {
@@ -2019,23 +3935,20 @@
     function copySyncUrl() {
       const input = document.getElementById('sync-url-input');
       input.select();
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(input.value).then(() => showToast('已複製同步網址！')).catch(() => fallbackCopyText(input.value));
-      } else {
-        fallbackCopyText(input.value);
-      }
+      copyTextWithToast(input.value, '已複製跨裝置同步網址！');
     }
     function checkUrlSync() {
       if (window.location.hash && window.location.hash.startsWith('#sync=')) {
         try {
           const incoming = JSON.parse(base64ToUtf8(window.location.hash.substring(6)));
-          if (incoming && typeof incoming === 'object') {
-            saveAllReviews({ ...getReviews(), ...incoming });
+          if (applyCombinedSyncPayload(incoming)) {
             history.replaceState(null, null, window.location.pathname);
             setTimeout(() => {
+              renderItineraryAll();
+              renderChecklist();
               renderCampList(currentFilter);
-              refreshAllMarkers();
-              showToast('跨裝置同步成功！已載入所有筆記與狀態！');
+              refreshAllCampMarkers();
+              showToast('跨裝置同步成功！已載入行程進度與所有筆記！');
             }, 250);
           }
         } catch (e) {
@@ -2048,27 +3961,34 @@
       if (modal.classList.contains('active')) {
         modal.classList.remove('active');
       } else {
-        document.getElementById('backup-json-textarea').value = JSON.stringify(getReviews(), null, 2);
+        document.getElementById('backup-json-textarea').value = JSON.stringify(getCombinedSyncPayload(), null, 2);
         modal.classList.add('active');
       }
     }
     function restoreFromModalJson() {
       try {
         const parsed = JSON.parse(document.getElementById('backup-json-textarea').value);
-        saveAllReviews(parsed);
+        applyCombinedSyncPayload(parsed);
+        renderItineraryAll();
+        renderChecklist();
         renderCampList(currentFilter);
-        refreshAllMarkers();
+        refreshAllCampMarkers();
         toggleBackupModal();
-        showToast('筆記資料已成功匯入還原！');
+        showToast('行程進度與筆記已成功匯入還原！');
       } catch (e) {
         alert('JSON 格式錯誤，請檢查後再試！');
       }
     }
 
-    // Init
+    // =========================================================================
+    // INIT
+    // =========================================================================
     checkUrlSync();
+    createCampMarkers();
     renderCampList('all');
-    createMarkers();
+    renderChecklist();
+    renderItineraryAll();
+    fitItineraryDay('all');
   </script>
 </body>
 </html>
